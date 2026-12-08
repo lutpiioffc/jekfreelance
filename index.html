@@ -1,0 +1,3177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#070B14">
+<title>JEK FREELANCE — Atelier Micro-Job, Komunitas & Dompet Eksklusif</title>
+<style>
+:root{
+  --bg-shell:#050811;
+  --page-bg:#F4F6FB;
+  --surface:#FFFFFF;
+  --surface-2:#F8FAFC;
+  --ink:#0B1120;
+  --ink-muted:#475569;
+  --border-soft:rgba(11,17,32,0.10);
+  --border-strong:rgba(11,17,32,0.22);
+  --gold:#F59E0B;
+  --gold-bright:#FACC15;
+  --emerald:#10B981;
+  --emerald-dark:#047857;
+  --indigo:#6366F1;
+  --violet:#8B5CF6;
+  --rose:#F43F5E;
+  --amber:#D97706;
+  --wa-header:#064E3B;
+  --wa-teal:#0F766E;
+  --wa-me:#DCFCE7;
+  --wa-wall:#EDE9E3;
+  --glass:rgba(255,255,255,0.78);
+  --shadow-card:0 16px 36px -14px rgba(11,17,32,0.12), 0 1px 0 rgba(11,17,32,0.06);
+  --shadow-btn:0 3px 0 #0B1120;
+  --shadow-hero:0 22px 48px -16px rgba(11,17,32,0.45), inset 0 1px 0 rgba(255,255,255,0.14);
+  --r-2xl:26px;
+  --r-xl:20px;
+  --r-lg:16px;
+  --r-md:12px;
+  --r-sm:10px;
+}
+
+body.theme-dark{
+  --bg-shell:#03050A;
+  --page-bg:#080D1A;
+  --surface:#0F172A;
+  --surface-2:#162038;
+  --ink:#F8FAFC;
+  --ink-muted:#94A3B8;
+  --border-soft:rgba(148,163,184,0.16);
+  --border-strong:rgba(250,204,21,0.28);
+  --wa-header:#062C26;
+  --wa-teal:#115E59;
+  --wa-me:#064E3B;
+  --wa-wall:#070C17;
+  --glass:rgba(15,23,42,0.82);
+  --shadow-card:0 18px 40px -14px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.04);
+  --shadow-hero:0 24px 54px -16px rgba(0,0,0,0.8), inset 0 1px 0 rgba(250,204,21,0.18);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg-shell);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(245,158,11,0.18), transparent 36%),
+    radial-gradient(circle at 85% 15%, rgba(139,92,246,0.16), transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(16,185,129,0.14), transparent 45%);
+  color:var(--ink);
+  font-family:'Plus Jakarta Sans','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-weight:500;
+  line-height:1.5;
+  overflow-x:hidden;
+  transition:background-color .22s ease,color .22s ease;
+}
+
+.app-shell{
+  max-width:520px;
+  min-height:100vh;
+  margin:0 auto;
+  background:var(--page-bg);
+  border-left:1px solid rgba(255,255,255,0.10);
+  border-right:1px solid rgba(255,255,255,0.10);
+  box-shadow:0 32px 100px rgba(0,0,0,0.85);
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  padding-bottom:104px;
+  transition:background-color .22s ease;
+}
+@media(max-width:520px){.app-shell{border:none;box-shadow:none}}
+
+/* Luxury Topbar */
+.topbar{
+  position:sticky;top:0;z-index:35;
+  background:rgba(7,11,22,0.92);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  color:#fff;padding:12px 14px;
+  border-bottom:1.5px solid rgba(250,204,21,0.38);
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+}
+.brand-row{display:flex;align-items:center;gap:10px;min-width:0}
+.app-logo-box{
+  width:40px;height:40px;border-radius:13px;
+  background:linear-gradient(135deg,#FDE047,#F59E0B 60%,#EA580C);
+  color:#0B1120;border:1.5px solid rgba(253,224,71,0.8);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:15px;flex-shrink:0;overflow:hidden;
+  box-shadow:0 6px 18px rgba(245,158,11,0.35);
+}
+.app-logo-box img{width:100%;height:100%;object-fit:cover;display:block}
+.brand{font-weight:900;font-size:16px;letter-spacing:-0.4px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.brand span{
+  background:linear-gradient(135deg,#FDE047,#F59E0B);
+  color:#0B1120;padding:2px 7px;border-radius:7px;font-size:10px;font-weight:900;letter-spacing:.4px;
+}
+.topbar small{
+  display:block;color:#94A3B8;font-size:10px;font-weight:700;
+  margin-top:2px;letter-spacing:.35px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+.content{padding:15px;flex:1;animation:fadeUp .2s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.section-title{
+  font-size:11.5px;font-weight:900;margin:20px 0 10px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  text-transform:uppercase;letter-spacing:.7px;color:var(--ink);
+}
+.section-title span:first-child::before{
+  content:'';display:inline-block;width:4px;height:14px;border-radius:4px;
+  background:linear-gradient(180deg,#FACC15,#10B981);margin-right:8px;vertical-align:-2px;
+}
+.muted{color:var(--ink-muted);font-size:12px;font-weight:500}
+.hidden{display:none!important}
+.row{display:flex;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.wrap-flex{flex-wrap:wrap}
+
+/* Cards & Atelier Hero */
+.card{
+  background:var(--surface);
+  border:1.5px solid var(--border-soft);
+  border-radius:var(--r-xl);
+  box-shadow:var(--shadow-card);
+  padding:16px;
+  margin-bottom:14px;
+}
+.hero-atelier{
+  background:linear-gradient(135deg,#090E1A 0%,#131C31 55%,#1E1B4B 100%);
+  color:#fff;
+  border:1.5px solid rgba(250,204,21,0.45);
+  border-radius:var(--r-2xl);
+  box-shadow:var(--shadow-hero);
+  padding:18px;
+  margin-bottom:14px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-atelier::after{
+  content:'';position:absolute;width:220px;height:220px;right:-70px;bottom:-80px;
+  border-radius:999px;background:radial-gradient(circle,rgba(16,185,129,0.22),transparent 72%);
+  pointer-events:none;
+}
+.hero-atelier h1{
+  font-size:27px;line-height:1.12;margin:10px 0 6px;font-weight:900;
+  letter-spacing:-0.6px;color:#FDE047;position:relative;z-index:1;
+}
+.hero-atelier h2{font-size:20px;margin:6px 0 4px;font-weight:900;color:#FDE047;position:relative;z-index:1}
+
+/* Auth Gate */
+.auth-rules-card{
+  background:linear-gradient(145deg,#090E1A 0%,#141F38 100%);
+  color:#fff;border:1.5px solid rgba(250,204,21,0.48);border-radius:var(--r-2xl);
+  box-shadow:var(--shadow-hero);padding:18px;margin-bottom:14px;
+}
+.auth-rules-list{
+  background:var(--surface);color:var(--ink);border-radius:var(--r-md);
+  border:1.5px solid var(--border-soft);padding:12px 14px;max-height:230px;
+  overflow-y:auto;margin:12px 0 14px;font-size:12.5px;
+}
+.auth-rules-list ul{margin:5px 0 11px;padding-left:18px}
+.auth-rules-list li{margin-bottom:5px}
+
+/* Banner Slider */
+.banner-wrap{
+  border:1.5px solid var(--border-soft);border-radius:var(--r-2xl);
+  box-shadow:var(--shadow-card);margin-bottom:14px;overflow:hidden;
+  position:relative;background:#0B1120;
+}
+.banner-slide{display:none;position:relative;min-height:196px}
+.banner-slide.active{display:block;animation:fadeSlide .35s ease}
+@keyframes fadeSlide{from{opacity:.45;transform:scale(1.02)}to{opacity:1;transform:scale(1)}}
+.banner-img{width:100%;height:198px;object-fit:cover;display:block;filter:brightness(0.56)}
+.banner-overlay{
+  position:absolute;inset:0;padding:16px;
+  background:linear-gradient(180deg,rgba(11,17,32,0.12) 0%,rgba(11,17,32,0.92) 100%);
+  color:#fff;display:flex;flex-direction:column;justify-content:flex-end;
+}
+.banner-overlay h2{margin:7px 0 4px;font-size:18px;font-weight:900;line-height:1.2}
+.banner-overlay p{margin:0;font-size:12px;color:#E2E8F0}
+.banner-nav-btn{
+  position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;
+  border-radius:999px;padding:0;font-size:15px;background:rgba(255,255,255,0.95);z-index:3;
+}
+.banner-nav-btn.prev{left:10px}
+.banner-nav-btn.next{right:10px}
+.banner-dots{
+  display:flex;justify-content:space-between;align-items:center;
+  background:#070B14;padding:8px 14px;color:#CBD5E1;font-size:11px;
+}
+.dot-btn{
+  width:16px;height:7px;border-radius:999px;border:1.5px solid #64748B;
+  background:transparent;padding:0;box-shadow:none;margin-right:5px;cursor:pointer;
+}
+.dot-btn.active{width:26px;background:var(--gold-bright);border-color:var(--gold-bright)}
+
+.maint-banner{
+  background:linear-gradient(135deg,#DC2626,#991B1B);
+  color:#fff;border-radius:var(--r-xl);box-shadow:var(--shadow-card);
+  padding:14px 15px;margin-bottom:14px;
+}
+.maint-banner::before{
+  content:'⚠ MODE MAINTENANCE';display:inline-block;background:#0B1120;
+  color:#FDE047;font-size:10px;font-weight:900;padding:3px 8px;border-radius:6px;margin-bottom:6px;
+}
+
+.announce-box{
+  background:var(--surface);border:1.5px solid rgba(245,158,11,0.45);
+  border-left:5px solid var(--gold);border-radius:var(--r-lg);
+  padding:12px 14px;margin-bottom:14px;box-shadow:var(--shadow-card);
+}
+.announce-title{font-weight:900;font-size:13px;color:var(--amber)}
+body.theme-dark .announce-title{color:#FDE047}
+.announce-body{font-size:12.5px;margin-top:4px;color:var(--ink);white-space:pre-line}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat{
+  border:1.5px solid var(--border-soft);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-card);padding:12px 14px;background:var(--surface);
+}
+.stat span{font-size:10px;font-weight:800;text-transform:uppercase;color:var(--ink-muted);letter-spacing:.4px}
+.stat b{display:block;font-size:16.5px;margin-top:4px;font-weight:900;color:var(--ink)}
+
+.lb-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border:1.5px solid var(--border-soft);border-radius:var(--r-md);
+  background:var(--surface-2);margin-bottom:8px;
+}
+.lb-row:last-child{margin-bottom:0}
+.rank-badge{
+  width:28px;height:28px;border-radius:999px;border:1.5px solid #0B1120;
+  display:inline-flex;align-items:center;justify-content:center;font-weight:900;
+  font-size:11.5px;background:#fff;color:#0B1120;flex-shrink:0;
+}
+.rank-1{background:#FACC15}
+.rank-2{background:#E2E8F0}
+.rank-3{background:#FDBA74}
+
+.event-card{
+  background:var(--surface);border:1.5px solid rgba(139,92,246,0.35);
+  border-radius:var(--r-xl);box-shadow:var(--shadow-card);padding:14px;margin-bottom:12px;
+}
+.prize-pill{background:#10B981;color:#fff;border-radius:8px;padding:3px 9px;font-size:11px;font-weight:900;display:inline-block}
+
+/* Refined Tactile Buttons */
+button{
+  font-family:'Plus Jakarta Sans','Inter',-apple-system,sans-serif;
+  cursor:pointer;border:1.8px solid #0B1120;border-radius:var(--r-sm);
+  background:linear-gradient(180deg,#FDE047 0%,#F59E0B 100%);
+  color:#0B1120;padding:11px 14px;font-weight:800;font-size:11px;
+  text-transform:uppercase;letter-spacing:.55px;box-shadow:var(--shadow-btn);
+  transition:transform .12s cubic-bezier(.2,1.3,.4,1),box-shadow .12s ease,filter .15s ease;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  position:relative;overflow:hidden;
+}
+button::before{
+  content:'';position:absolute;top:0;left:-110%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);
+  transform:skewX(-20deg);transition:left .45s ease;pointer-events:none;
+}
+button:hover:not(:disabled)::before{left:140%}
+button:hover:not(:disabled){filter:brightness(1.04);transform:translateY(-1.5px);box-shadow:0 5px 0 #0B1120}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #0B1120}
+button:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(0.35)}
+button.secondary{background:var(--surface);color:var(--ink);border-color:var(--border-strong)}
+button.green{background:linear-gradient(180deg,#34D399 0%,#10B981 100%);color:#052E16}
+button.wa{background:linear-gradient(180deg,#4ADE80 0%,#16A34A 100%);color:#052E16}
+button.blue{background:linear-gradient(180deg,#38BDF8 0%,#0284C7 100%);color:#fff}
+button.purple{background:linear-gradient(180deg,#A78BFA 0%,#7C3AED 100%);color:#fff}
+button.orange{background:linear-gradient(180deg,#FB923C 0%,#EA580C 100%);color:#fff}
+button.danger{background:linear-gradient(180deg,#FB7185 0%,#E11D48 100%);color:#fff}
+button.dark{background:linear-gradient(180deg,#1E293B 0%,#0B1120 100%);color:#FDE047}
+button.small{padding:7px 10px;font-size:10px;border-radius:8px;box-shadow:0 2px 0 #0B1120}
+button.full{width:100%}
+
+/* Forms */
+label{display:block;font-size:10.5px;font-weight:800;margin:12px 0 5px;text-transform:uppercase;letter-spacing:.45px;color:var(--ink-muted)}
+input,textarea,select{
+  width:100%;padding:11px 12px;border:1.6px solid var(--border-soft);
+  border-radius:var(--r-sm);background:var(--surface-2);font:inherit;
+  font-size:13.5px;font-weight:500;color:var(--ink);outline:none;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,158,11,0.25)}
+textarea{min-height:84px;resize:vertical}
+input[type="file"]{padding:8px;font-size:12px}
+
+.captcha-box{display:flex;align-items:center;gap:8px;margin-top:6px}
+.captcha-display{
+  flex:1;background:#0B1120;color:#FDE047;border:1.8px solid #FACC15;
+  border-radius:var(--r-sm);padding:9px 12px;font-family:'Courier New',monospace;
+  font-size:20px;font-weight:900;letter-spacing:6px;text-align:center;user-select:none;
+  text-decoration:line-through;
+}
+
+.tag{
+  display:inline-flex;align-items:center;gap:4px;border-radius:7px;
+  padding:2.5px 8px;font-size:9.5px;font-weight:800;background:#FEF08A;
+  color:#0B1120;text-transform:uppercase;border:1px solid rgba(11,17,32,0.14);
+}
+.tag.pending{background:#FDE68A;color:#78350F}
+.tag.ok{background:#A7F3D0;color:#064E3B}
+.tag.no{background:#FECDD3;color:#881337}
+.tag.info{background:#BAE6FD;color:#0C4A6E}
+.tag.dark-tag{background:#0B1120;color:#FDE047;border-color:#FACC15}
+.tag.wa-tag{background:#DCFCE7;color:#14532D}
+.tag.cs-tag{background:#EDE9FE;color:#5B21B6;border-color:#C4B5FD}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.tabs button{flex:1;white-space:nowrap;font-size:10px;padding:9px 8px;background:var(--surface);color:var(--ink);border-color:var(--border-strong);box-shadow:0 2px 0 var(--border-strong)}
+.tabs button.active{background:#0B1120;color:#FDE047;border-color:#0B1120}
+
+.job-card{
+  background:var(--surface);border:1.5px solid var(--border-soft);border-radius:var(--r-xl);
+  box-shadow:var(--shadow-card);padding:15px;margin-bottom:13px;
+}
+.job-card h3{margin:8px 0 6px;font-size:16px;font-weight:900}
+.job-desc{font-size:13px;color:var(--ink-muted);margin:0 0 10px;white-space:pre-line}
+.price{font-size:17px;font-weight:900;color:#065F46;background:#D1FAE5;border-radius:8px;padding:3px 9px;display:inline-block}
+
+.item-row{
+  border:1.5px solid var(--border-soft);border-radius:var(--r-lg);
+  box-shadow:0 6px 18px rgba(11,17,32,0.06);padding:12px 14px;margin-bottom:10px;background:var(--surface);
+}
+.detail-box{
+  margin-top:8px;padding:10px 12px;border-radius:var(--r-md);
+  background:var(--surface-2);border:1px dashed var(--border-strong);font-size:12px;
+}
+.detail-box div{margin:3px 0}
+
+.notice{
+  padding:11px 13px;border-radius:var(--r-md);background:var(--surface-2);
+  border:1.5px solid rgba(56,189,248,0.6);color:var(--ink);font-size:12px;margin:10px 0;
+}
+.preview{
+  max-width:100%;max-height:220px;display:block;object-fit:contain;
+  border:1.5px solid var(--border-soft);border-radius:var(--r-md);margin:8px 0;background:var(--surface-2);
+}
+.thumb-photo{width:100%;height:142px;object-fit:cover;border-radius:var(--r-lg);display:block;margin-bottom:8px;border:1.5px solid var(--border-soft)}
+.avatar-photo{
+  width:54px;height:54px;border-radius:999px;object-fit:cover;
+  border:2px solid #FACC15;background:#FACC15;color:#0B1120;
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;flex-shrink:0;
+}
+.empty{text-align:center;padding:24px 12px;color:var(--ink-muted);font-size:13px}
+
+/* Bottom Navigation */
+.bottom-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:520px;background:rgba(7,11,22,0.95);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-top:1.5px solid rgba(250,204,21,0.42);display:flex;
+  justify-content:space-around;align-items:flex-end;padding:6px 4px 10px;z-index:40;
+}
+.nav-btn{
+  flex:1;background:transparent;border:none;box-shadow:none;color:#94A3B8;
+  padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:9.5px;font-weight:800;position:relative;border-radius:0;
+}
+.nav-btn::before{display:none}
+.nav-btn:hover:not(:disabled){filter:none;transform:none;box-shadow:none;color:#E2E8F0}
+.nav-btn:active{transform:none}
+.nav-icon{
+  width:34px;height:28px;border-radius:9px;display:flex;align-items:center;
+  justify-content:center;font-size:16px;transition:all .18s cubic-bezier(.2,1.4,.4,1);
+}
+.nav-btn.active{color:#FDE047}
+.nav-btn.active .nav-icon{background:#FACC15;color:#0B1120;transform:translateY(-3px)}
+.nav-btn.center-fab .nav-icon{
+  width:48px;height:48px;margin-top:-24px;border-radius:16px;
+  background:linear-gradient(135deg,#34D399,#10B981);color:#052E16;
+  border:2px solid #0B1120;outline:2px solid #FDE047;font-size:21px;
+  box-shadow:0 8px 22px rgba(16,185,129,0.45);
+}
+.nav-btn.center-fab.active .nav-icon{background:linear-gradient(135deg,#FDE047,#F59E0B);color:#0B1120}
+.badge-dot{
+  position:absolute;top:-2px;right:14%;background:#F43F5E;color:#fff;
+  border:2px solid #0B1120;border-radius:999px;font-size:9.5px;font-weight:900;
+  min-width:18px;height:18px;padding:0 4px;display:flex;align-items:center;justify-content:center;
+}
+
+/* WhatsApp-style Community */
+.wa-shell{border:1.5px solid var(--border-soft);border-radius:var(--r-2xl);box-shadow:var(--shadow-card);overflow:hidden;background:var(--surface)}
+.wa-header{background:linear-gradient(135deg,var(--wa-header),var(--wa-teal));color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wa-avatar{
+  width:44px;height:44px;border-radius:999px;border:2px solid #fff;
+  background:#FACC15;color:#0B1120;font-weight:900;font-size:14px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;object-fit:cover;
+}
+.wa-avatar.group-av{background:#38BDF8;color:#0B1120}
+.wa-avatar.chan-av{background:#34D399;color:#052E16}
+.wa-avatar.bot-av{background:#C084FC;color:#0B1120}
+.wa-online-dot{width:11px;height:11px;border-radius:999px;background:#22C55E;border:2px solid #fff;position:absolute;bottom:-1px;right:-1px}
+.wa-list-item{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--border-soft);background:var(--surface);cursor:pointer;transition:background .12s ease}
+.wa-list-item:hover{background:var(--surface-2)}
+.wa-list-item:last-child{border-bottom:none}
+
+.wa-chat-canvas{
+  background-color:var(--wa-wall);
+  background-image:radial-gradient(rgba(16,185,129,0.12) 1px,transparent 1px);
+  background-size:16px 16px;padding:14px;height:455px;overflow-y:auto;
+  display:flex;flex-direction:column;gap:10px;
+}
+.wa-msg{max-width:85%;padding:9px 12px;border-radius:14px;box-shadow:0 2px 6px rgba(11,17,32,0.12);font-size:13.5px;word-wrap:break-word;white-space:pre-line}
+.wa-msg.me{align-self:flex-end;background:var(--wa-me);border-top-right-radius:4px;color:var(--ink)}
+.wa-msg.other{align-self:flex-start;background:var(--surface);border-top-left-radius:4px;color:var(--ink)}
+.wa-msg.bot{align-self:flex-start;background:var(--surface);border-top-left-radius:4px;border:1.5px solid #A78BFA;color:var(--ink)}
+.wa-msg.system-event{align-self:center;max-width:96%;background:var(--surface);border:1.5px solid #F59E0B;border-left:4px solid var(--wa-header);border-radius:12px;width:100%;color:var(--ink)}
+.wa-reply-quote{background:rgba(11,17,32,0.08);border-left:3.5px solid #10B981;border-radius:7px;padding:5px 8px;margin-bottom:6px;font-size:11.5px}
+body.theme-dark .wa-reply-quote{background:rgba(255,255,255,0.08)}
+.wa-photo{max-width:100%;max-height:230px;border-radius:10px;display:block;margin-bottom:6px;object-fit:cover;cursor:pointer;border:1px solid rgba(11,17,32,0.14)}
+.wa-vn-box{display:flex;align-items:center;gap:8px;background:rgba(11,17,32,0.08);padding:7px 10px;border-radius:10px;margin-bottom:4px}
+body.theme-dark .wa-vn-box{background:rgba(255,255,255,0.09)}
+.wa-sender{font-size:11px;font-weight:900;color:var(--wa-teal);margin-bottom:3px;display:flex;align-items:center;gap:5px}
+.wa-meta{font-size:10px;color:var(--ink-muted);margin-top:4px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
+.wa-msg-actions{display:inline-flex;gap:6px;font-size:11px}
+.wa-msg-actions span{cursor:pointer;padding:1px 4px;border-radius:5px}
+.wa-msg-actions span:hover{background:rgba(11,17,32,0.1)}
+.wa-ticks{color:#0284C7;font-weight:900}
+
+.wa-composer-wrap{background:var(--surface-2);border-top:1.5px solid var(--border-soft);padding:8px 10px}
+.wa-reply-banner{background:var(--surface);border-left:4px solid #10B981;border-radius:8px;padding:6px 10px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px}
+.wa-input-bar{display:flex;align-items:center;gap:6px}
+.wa-input-bar input[type="text"]{padding:10px 12px;border-radius:999px;border:1.5px solid var(--border-soft);background:var(--surface)}
+
+/* Rules & Receipt */
+.rule-item{border:1.5px solid var(--border-soft);border-radius:var(--r-lg);box-shadow:var(--shadow-card);background:var(--surface);margin-bottom:10px;overflow:hidden}
+.rule-head{padding:12px 14px;background:linear-gradient(90deg,#FEF08A,#FACC15);color:#0B1120;font-weight:900;font-size:12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.rule-body{padding:11px 14px;font-size:12.5px;border-top:1px solid var(--border-soft);color:var(--ink);background:var(--surface)}
+.rule-body ul{margin:0;padding-left:18px}
+.rule-body li{margin-bottom:6px}
+
+.modal{position:fixed;inset:0;background:rgba(4,7,14,0.82);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:70;padding:14px}
+.modalbox{background:var(--surface);color:var(--ink);border:1.8px solid var(--border-strong);border-radius:var(--r-2xl);box-shadow:0 28px 70px rgba(0,0,0,0.65);max-width:490px;width:100%;max-height:88vh;overflow-y:auto;padding:0;animation:popModal .16s ease-out}
+@keyframes popModal{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
+.modalhead{background:#0B1120;color:#fff;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+.modalhead h2{margin:0;font-size:12.5px;font-weight:900;letter-spacing:.45px;color:#FDE047;text-transform:uppercase}
+.modalbody{padding:16px}
+
+.toast-container{position:fixed;top:68px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:500px;z-index:80;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{pointer-events:auto;background:var(--surface);color:var(--ink);border:1.8px solid #0B1120;border-radius:var(--r-md);box-shadow:0 16px 32px rgba(0,0,0,0.35);padding:12px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;animation:popModal .16s ease-out}
+.toast.ok{border-color:#10B981}
+.toast.no{border-color:#F43F5E}
+.toast.info{border-color:#F59E0B}
+
+.receipt-pro{background:linear-gradient(180deg,#090E1A 0%,#162038 100%);color:#F8FAFC;border:1.8px solid #FACC15;border-radius:20px;padding:18px;box-shadow:0 16px 36px rgba(0,0,0,0.3)}
+.receipt-pro .rc-head{text-align:center;border-bottom:1.5px dashed rgba(250,204,21,0.45);padding-bottom:12px;margin-bottom:12px}
+.receipt-pro .rc-brand{font-weight:900;font-size:17px;color:#FDE047;letter-spacing:.6px}
+.receipt-pro .rc-row{display:flex;justify-content:space-between;gap:10px;margin:8px 0;font-size:12.5px}
+.receipt-pro .rc-row span{color:#94A3B8}
+.receipt-pro .rc-row b{color:#FFFFFF;text-align:right}
+.receipt-pro .rc-total{margin-top:12px;padding-top:12px;border-top:1.5px dashed rgba(250,204,21,0.45);display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:900;color:#34D399}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="toastRoot" class="toast-container"></div>
+<div id="modalRoot"></div>
+
+<script>
+(() => {
+'use strict';
+
+const KEY = 'jek_freelance_v9_atelier_exclusive';
+const SUPER_ADMIN_USER = '@satria09';
+const FEE = 1000;
+const TF_FEE = 1000;
+const REF_BONUS = 1000;
+const REF_COMMISSION_RATE = 0.05;
+
+const PHOTO_ASSETS = {
+  banner1: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=75',
+  banner2: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=75',
+  banner3: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=75',
+  jobPreview: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=70',
+  maintPhoto: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=70'
+};
+
+const $ = s => document.querySelector(s);
+const money = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = p => p + '-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2,5).toUpperCase();
+const nowStr = () => new Date().toLocaleString('id-ID', {day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const timeOnly = () => new Date().toLocaleTimeString('id-ID', {hour:'2-digit',minute:'2-digit'});
+const normalizePhone = str => String(str || '').replace(/[^0-9]/g, '');
+const initials = name => String(name || 'JF').trim().split(/\s+/).slice(0,2).map(w => w[0]?.toUpperCase() || '').join('') || 'JF';
+const makeAccountId = seed => 'JEKID-' + String(seed || '').replace(/[^A-Z0-9]/gi, '').toUpperCase().slice(0, 6).padEnd(6, '8');
+
+async function hashPass(str) {
+  const salted = 'JEK_SALT_2026::' + String(str);
+  if (window.crypto && window.crypto.subtle) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salted));
+    return 'sha256:' + Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  let h = 2166136261;
+  for (let i = 0; i < salted.length; i++) {
+    h ^= salted.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return 'fnv1a:' + (h >>> 0).toString(16);
+}
+
+async function verifyPass(plainInput, storedHash) {
+  if (!storedHash) return false;
+  if (storedHash.startsWith('sha256:') || storedHash.startsWith('fnv1a:')) {
+    return (await hashPass(plainInput)) === storedHash;
+  }
+  return plainInput === storedHash;
+}
+
+const DEFAULT_RULES = [
+  {
+    title: '1. Alur Kerja, Referral Rp 1.000 & Komisi 5%',
+    items: [
+      'Pilih job aktif → buka link tugas → selesaikan instruksi → upload screenshot bukti → tunggu ACC.',
+      'Setiap undangan baru memberi bonus Rp 1.000 + komisi 5% otomatis setiap teman referral di-ACC mengerjakan job.'
+    ]
+  },
+  {
+    title: '2. ID Rekening, Transfer Antar User & Biaya Admin Rp 1.000',
+    items: [
+      'Setiap pengguna mendapat ID Rekening unik (contoh: JEKID-XXXXXX) untuk menerima & mengirim saldo.',
+      'Transfer saldo ke sesama user dikenakan biaya admin Rp 1.000 per transaksi dan langsung masuk otomatis.'
+    ]
+  },
+  {
+    title: '3. Pembuatan Job, Event Saldo & Deposit/Penarikan',
+    items: [
+      'Biaya job (Upah × Kuota) dikunci sebagai jaminan. Klaim Event hadiah saldo setelah memenuhi target job ACC.',
+      'Minimal deposit & penarikan Rp 1.000 (biaya admin penarikan Rp 1.000). Dilarang keras konten ilegal atau penipuan.'
+    ]
+  },
+  {
+    title: '4. Komunitas Chat, Foto, Voice Note & Panggilan',
+    items: [
+      'Gunakan fitur kirim foto, voice note (VN), balas pesan (reply), hapus pesan, dan panggilan suara/video secara sopan.'
+    ]
+  }
+];
+
+const DEFAULT_BANNERS = [
+  {
+    photo: PHOTO_ASSETS.banner1,
+    tag: '⚡ REFERRAL RP 1.000 + KOMISI 5%',
+    title: 'Undang Teman & Panen Komisi Otomatis',
+    desc: 'Bonus Rp 1.000 per undangan aktif ditambah komisi 5% otomatis tiap teman referral di-ACC!'
+  },
+  {
+    photo: PHOTO_ASSETS.banner2,
+    tag: '💳 TRANSFER ID REKENING',
+    title: 'Kirim Saldo Instan Pakai ID Rekening',
+    desc: 'Setiap akun punya ID Rekening eksklusif. Kirim saldo ke member lain otomatis (admin Rp 1.000).'
+  },
+  {
+    photo: PHOTO_ASSETS.banner3,
+    tag: '💬 KOMUNITAS ALA WHATSAPP',
+    title: 'Kirim Foto, Voice Note, Reply & Call',
+    desc: 'Komunikasi lebih hidup di Chat & Grup Komunitas, lengkap dengan struk transaksi digital.'
+  }
+];
+
+function seedSync() {
+  return {
+    users: [{
+      id: 'admin',
+      accountId: 'JEKID-ADMIN9',
+      name: 'Admin Satria',
+      username: SUPER_ADMIN_USER,
+      email: 'admin@jekfreelance.id',
+      phone: '080000000000',
+      password: 'satria09',
+      role: 'admin',
+      isSuperAdmin: true,
+      balance: 0,
+      commissionEarned: 0,
+      referral: 'JEKADMIN',
+      referredBy: '',
+      bio: 'Super Administrator & Founder JEK FREELANCE',
+      avatar: '',
+      profilesExtra: [],
+      banks: [],
+      created: nowStr()
+    }],
+    jobs: [],
+    submissions: [],
+    deposits: [],
+    withdrawals: [],
+    transfers: [],
+    events: [
+      {
+        id: 'EVT-1',
+        title: 'Event Pejuang Tugas Harian',
+        desc: 'Selesaikan minimal 3 job yang di-ACC untuk mengklaim hadiah saldo langsung ke akunmu!',
+        reward: 15000,
+        targetJobs: 3,
+        active: true,
+        claimedBy: [],
+        createdAt: nowStr()
+      }
+    ],
+    notifications: [],
+    securityLogs: [],
+    loginAttempts: {},
+    announcements: [
+      {
+        id: 'ANN-1',
+        title: 'ID Rekening Transfer, Chat VN/Foto & Role Admin/CS Terpisah!',
+        body: 'Kini setiap user punya ID Rekening untuk transfer instan (admin Rp 1.000), chat bisa kirim foto, VN, reply & hapus pesan, serta menu khusus Admin vs CS.',
+        date: nowStr()
+      }
+    ],
+    dmMessages: [],
+    groups: [
+      {
+        id: 'GRP-COMMUNITY',
+        name: 'Grup Komunitas JEK FREELANCE',
+        desc: 'Grup resmi seluruh Member, Admin, & CS untuk diskusi kerja, kirim foto/VN, dan tanya jawab.',
+        isCommunity: true,
+        createdBy: 'admin',
+        members: ['admin'],
+        createdAt: nowStr()
+      }
+    ],
+    groupMessages: [
+      {
+        id: 'GMSG-1',
+        groupId: 'GRP-COMMUNITY',
+        senderId: 'admin',
+        text: 'Selamat datang di Grup Komunitas Resmi JEK FREELANCE! Semua member, Admin, dan CS tergabung di sini.',
+        photo: '',
+        audioLabel: '',
+        replyTo: null,
+        date: nowStr(),
+        time: timeOnly(),
+        createdAt: Date.now()
+      }
+    ],
+    channels: [
+      {
+        id: 'CHN-LIVE',
+        name: 'Channel Live Aktivitas & Transaksi',
+        desc: 'Siaran otomatis setiap ada member yang mengerjakan job, transfer ID rekening, deposit, atau penarikan dana.',
+        isOfficial: true,
+        subscribers: ['admin'],
+        createdAt: nowStr()
+      }
+    ],
+    channelPosts: [
+      {
+        id: 'CPOST-1',
+        channelId: 'CHN-LIVE',
+        authorId: 'admin',
+        category: 'SYSTEM',
+        badgeText: '⚡ CHANNEL AKTIF',
+        text: 'Channel Live Aktivitas resmi berjalan! Setiap pengerjaan job, transfer saldo, deposit, dan withdraw tampil otomatis di sini.',
+        date: nowStr(),
+        time: timeOnly(),
+        createdAt: Date.now()
+      }
+    ],
+    rules: DEFAULT_RULES,
+    banners: DEFAULT_BANNERS,
+    maintenance: {
+      active: false,
+      reason: 'Sedang dilakukan pemeliharaan sistem & sinkronisasi saldo. Harap tunggu beberapa saat.',
+      photo: PHOTO_ASSETS.maintPhoto,
+      updatedAt: nowStr()
+    },
+    settings: {
+      theme: 'light',
+      appLogo: '',
+      qris: '',
+      logo: '',
+      cs: {name: 'Customer Service', link: 'https://t.me/'},
+      group: {name: 'Grup Komunitas', link: 'https://t.me/'},
+      channel: {name: 'Channel Info', link: 'https://t.me/'}
+    }
+  };
+}
+
+let db, current = null, page = 'home', authMode = 'login', jobTab = 'available', lbTab = 'balance', isBusy = false;
+let currentCaptcha = '', bannerIdx = 0, bannerTimer = null, prefillRef = '';
+let waTab = 'chats', activeChat = null;
+let authRulesRead = false;
+
+/* WhatsApp composer states */
+let pendingChatPhoto = '';
+let pendingReplyTo = null;
+let mediaRecorder = null;
+let vnChunks = [];
+let isRecordingVn = false;
+
+function applyTheme() {
+  const dark = db?.settings?.theme === 'dark';
+  document.body.classList.toggle('theme-dark', Boolean(dark));
+}
+
+function addSecurityLog(event, detail) {
+  if (!db.securityLogs) db.securityLogs = [];
+  db.securityLogs.unshift({ id: uid('SEC'), event, detail, date: nowStr() });
+  db.securityLogs = db.securityLogs.slice(0, 60);
+}
+
+function syncCommunityMembership() {
+  const allUserIds = db.users.map(u => u.id);
+  const commGroup = db.groups.find(g => g.id === 'GRP-COMMUNITY' || g.isCommunity);
+  if (commGroup) commGroup.members = Array.from(new Set([...(commGroup.members || []), ...allUserIds]));
+  const liveChan = db.channels.find(c => c.id === 'CHN-LIVE' || c.isOfficial);
+  if (liveChan) liveChan.subscribers = Array.from(new Set([...(liveChan.subscribers || []), ...allUserIds]));
+}
+
+function publishChannelActivity(category, badgeText, text, authorId = 'admin') {
+  const liveChan = db.channels.find(c => c.id === 'CHN-LIVE' || c.isOfficial);
+  if (!liveChan) return;
+  db.channelPosts.unshift({
+    id: uid('CPOST'),
+    channelId: liveChan.id,
+    authorId,
+    category,
+    badgeText,
+    text,
+    date: nowStr(),
+    time: timeOnly(),
+    createdAt: Date.now()
+  });
+  db.channelPosts = db.channelPosts.slice(0, 120);
+}
+
+async function upgradePasswordsToHash() {
+  let changed = false;
+  for (const u of db.users) {
+    if (!u.accountId) {
+      u.accountId = makeAccountId(u.id + u.username);
+      changed = true;
+    }
+    if (u.password && !u.password.startsWith('sha256:') && !u.password.startsWith('fnv1a:')) {
+      u.password = await hashPass(u.password);
+      changed = true;
+    }
+    if (u.username === SUPER_ADMIN_USER) u.isSuperAdmin = true;
+    if (typeof u.commissionEarned !== 'number') u.commissionEarned = 0;
+    if (!Array.isArray(u.profilesExtra)) u.profilesExtra = [];
+    if (!Array.isArray(u.banks)) u.banks = [];
+  }
+  if (changed) save();
+}
+
+async function load() {
+  try {
+    db = JSON.parse(localStorage.getItem(KEY)) || seedSync();
+  } catch (e) {
+    db = seedSync();
+  }
+  const fallback = seedSync();
+  if (!Array.isArray(db.users)) db.users = [];
+  if (!db.users.some(u => u.username === SUPER_ADMIN_USER)) db.users.unshift(fallback.users[0]);
+  if (!Array.isArray(db.jobs)) db.jobs = [];
+  if (!Array.isArray(db.submissions)) db.submissions = [];
+  if (!Array.isArray(db.deposits)) db.deposits = [];
+  if (!Array.isArray(db.withdrawals)) db.withdrawals = [];
+  if (!Array.isArray(db.transfers)) db.transfers = [];
+  if (!Array.isArray(db.events)) db.events = fallback.events;
+  if (!Array.isArray(db.notifications)) db.notifications = [];
+  if (!Array.isArray(db.securityLogs)) db.securityLogs = [];
+  if (!db.loginAttempts || typeof db.loginAttempts !== 'object') db.loginAttempts = {};
+  if (!Array.isArray(db.announcements)) db.announcements = fallback.announcements;
+  if (!Array.isArray(db.dmMessages)) db.dmMessages = [];
+  if (!Array.isArray(db.groups) || !db.groups.length) db.groups = fallback.groups;
+  if (!Array.isArray(db.groupMessages)) db.groupMessages = fallback.groupMessages;
+  if (!Array.isArray(db.channels) || !db.channels.length) db.channels = fallback.channels;
+  if (!Array.isArray(db.channelPosts)) db.channelPosts = fallback.channelPosts;
+  if (!Array.isArray(db.rules) || !db.rules.length) db.rules = DEFAULT_RULES;
+  if (!Array.isArray(db.banners) || !db.banners.length) db.banners = DEFAULT_BANNERS;
+  if (!db.maintenance || typeof db.maintenance !== 'object') db.maintenance = fallback.maintenance;
+  if (!db.settings || typeof db.settings !== 'object') db.settings = fallback.settings;
+  if (!db.settings.theme) db.settings.theme = 'light';
+
+  syncCommunityMembership();
+  await upgradePasswordsToHash();
+  applyTheme();
+  save();
+
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const refParam = params.get('ref');
+    if (refParam) {
+      prefillRef = refParam.trim().toUpperCase();
+      authMode = 'register';
+    }
+  } catch (e) {}
+}
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(db));
+    return true;
+  } catch (e) {
+    showBrutalAlert('PENYIMPANAN PENUH', 'Memori browser penuh. Hapus riwayat lama atau reset data di pengaturan.', 'no');
+    return false;
+  }
+}
+
+const me = () => db.users.find(u => u.id === current);
+const isRealAdmin = u => Boolean(u && (u.role === 'admin' || u.username === SUPER_ADMIN_USER || u.isSuperAdmin));
+const isCsStaff = u => Boolean(u && u.role === 'cs' && !isRealAdmin(u));
+const isAnyStaff = u => Boolean(u && (isRealAdmin(u) || isCsStaff(u)));
+const isMaintBlockedFor = u => Boolean(db.maintenance?.active && !isAnyStaff(u));
+const userBy = id => db.users.find(u => u.id === id);
+const userByAccountId = accId => db.users.find(u => String(u.accountId || '').toUpperCase() === String(accId || '').trim().toUpperCase());
+
+const roleBadgeHTML = u => {
+  if (!u) return '';
+  if (isRealAdmin(u)) return `<span class="tag dark-tag">👑 ADMIN</span>`;
+  if (isCsStaff(u)) return `<span class="tag cs-tag">🎧 CS</span>`;
+  return `<span class="tag wa-tag">✨ MEMBER</span>`;
+};
+const fmtStatus = s => s === 'PENDING' ? 'MENUNGGU' : s === 'APPROVED' ? 'DISETUJUI' : s === 'REJECTED' ? 'DITOLAK' : s;
+const badge = s => `<span class="tag ${s==='APPROVED'?'ok':s==='REJECTED'?'no':'pending'}">${fmtStatus(s)}</span>`;
+
+function renderAppLogoHTML() {
+  if (db?.settings?.appLogo) {
+    return `<div class="app-logo-box"><img src="${esc(db.settings.appLogo)}" alt="Logo JEK FREELANCE"></div>`;
+  }
+  return `<div class="app-logo-box">⚡</div>`;
+}
+
+function startBannerAuto() {
+  if (bannerTimer) clearInterval(bannerTimer);
+  bannerTimer = setInterval(() => {
+    const banners = db.banners || DEFAULT_BANNERS;
+    if (current && me() && !isAnyStaff(me()) && page === 'home' && banners.length > 1) {
+      bannerIdx = (bannerIdx + 1) % banners.length;
+      if ($('.banner-wrap')) render();
+    }
+  }, 5500);
+}
+
+/* CAPTCHA */
+function generateCaptcha() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for (let i = 0; i < 5; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  currentCaptcha = code;
+  const el = $('#captchaDisplay');
+  if (el) el.textContent = code;
+}
+window.refreshCaptcha = () => generateCaptcha();
+
+/* MODAL, LIGHTBOX & TOAST */
+function showModal(title, body) {
+  $('#modalRoot').innerHTML = `
+    <div class="modal" onclick="if(event.target===this)closeModal()">
+      <div class="modalbox">
+        <div class="modalhead">
+          <h2>${title}</h2>
+          <button class="danger small" onclick="closeModal()">TUTUP ✕</button>
+        </div>
+        <div class="modalbody">${body}</div>
+      </div>
+    </div>`;
+}
+window.closeModal = () => { $('#modalRoot').innerHTML = ''; isBusy = false; };
+
+window.openPhotoLightbox = src => {
+  if (!src) return;
+  showModal('🖼️ FOTO TERKIRIM', `
+    <img src="${esc(src)}" alt="Foto" style="width:100%;max-height:70vh;object-fit:contain;border-radius:12px;background:#0B1120">
+  `);
+};
+
+function showBrutalAlert(title, message, type = 'info') {
+  const bg = type === 'ok' ? '#ECFDF5' : type === 'no' ? '#FFF1F2' : '#FFFBEB';
+  showModal(title, `
+    <div style="background:${bg};color:#0B1120;border:1.5px solid #0B1120;border-radius:12px;padding:14px;font-size:13.5px;margin-bottom:14px">
+      ${message}
+    </div>
+    <button class="dark full" onclick="closeModal()">MENGERTI ✓</button>
+  `);
+}
+
+function showToast(title, text, type = 'info') {
+  const root = $('#toastRoot');
+  if (!root) return;
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `
+    <div>
+      <div style="font-weight:900;font-size:13px">${esc(title)}</div>
+      <div style="font-size:12px;margin-top:2px">${esc(text)}</div>
+    </div>
+    <button class="small secondary" onclick="this.parentElement.remove()">✕</button>
+  `;
+  root.appendChild(el);
+  setTimeout(() => { if (el.parentElement) el.remove(); }, 6000);
+}
+
+function notifyUser(userId, title, text, type = 'info') {
+  const target = userBy(userId);
+  const resolvedId = target ? target.id : userId;
+  db.notifications.unshift({
+    id: uid('NTF'), userId: resolvedId, title, text, type, read: false, date: nowStr()
+  });
+  if (current === resolvedId) showToast(title, text, type);
+}
+
+/* ROCK-SOLID IMAGE COMPRESSOR */
+function compressImage(file, callback, maxDim = 920, quality = 0.76) {
+  if (!file) return showBrutalAlert('FILE KOSONG', 'Pilih file foto terlebih dahulu.', 'no');
+  const mime = String(file.type || '').toLowerCase();
+  const fname = String(file.name || '').toLowerCase();
+  const isImage = mime.startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp|heic|heif|avif)$/.test(fname);
+  if (!isImage) return showBrutalAlert('FORMAT BUKAN GAMBAR', 'Pilih file foto (JPG, PNG, WEBP, atau GIF).', 'no');
+  if (file.size > 25 * 1024 * 1024) return showBrutalAlert('UKURAN TERLALU BESAR', 'Maksimal ukuran foto 25 MB.', 'no');
+
+  const reader = new FileReader();
+  reader.onerror = () => showBrutalAlert('GAGAL BACA FILE', 'File foto tidak dapat dibaca. Coba pilih foto lain.', 'no');
+  reader.onload = e => {
+    const dataUrl = e.target && e.target.result;
+    if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:')) return showBrutalAlert('DATA FOTO KOSONG', 'Silakan pilih ulang foto.', 'no');
+
+    const img = new Image();
+    img.onload = () => {
+      try {
+        let w = img.naturalWidth || img.width || 600;
+        let h = img.naturalHeight || img.height || 600;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) { h = Math.max(1, Math.round(h * (maxDim / w))); w = maxDim; }
+          else { w = Math.max(1, Math.round(w * (maxDim / h))); h = maxDim; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        callback(canvas.toDataURL('image/jpeg', quality));
+      } catch (err) { callback(dataUrl); }
+    };
+    img.onerror = () => callback(dataUrl);
+    img.src = dataUrl;
+  };
+  reader.readAsDataURL(file);
+}
+
+window.previewFile = (input, previewId) => {
+  const f = input && input.files && input.files[0];
+  const imgEl = document.getElementById(previewId);
+  if (!f) return;
+  compressImage(f, dataUrl => {
+    if (imgEl) { imgEl.src = dataUrl; imgEl.classList.remove('hidden'); }
+  });
+};
+
+window.onChatPhotoSelected = input => {
+  const f = input && input.files && input.files[0];
+  if (!f) return;
+  compressImage(f, dataUrl => { pendingChatPhoto = dataUrl; render(); }, 860, 0.74);
+  input.value = '';
+};
+
+window.clearPendingChatPhoto = () => { pendingChatPhoto = ''; render(); };
+
+window.toggleThemeMode = () => {
+  if (!db.settings) db.settings = {};
+  db.settings.theme = db.settings.theme === 'dark' ? 'light' : 'dark';
+  applyTheme();
+  save();
+  if (current) render(); else authRender();
+  showToast(
+    db.settings.theme === 'dark' ? '🌙 Mode Gelap Aktif' : '☀️ Mode Terang Aktif',
+    db.settings.theme === 'dark' ? 'Tampilan gelap eksklusif diterapkan.' : 'Tampilan terang bersih diterapkan.',
+    'info'
+  );
+};
+
+/* ==================== LOGIN & REGISTER ==================== */
+function authRender() {
+  applyTheme();
+  const m = db.maintenance;
+  const isDark = db.settings?.theme === 'dark';
+
+  $('#root').innerHTML = `
+    <div class="app-shell" style="padding-bottom:28px">
+      <header class="topbar">
+        <div class="brand-row">
+          ${renderAppLogoHTML()}
+          <div>
+            <div class="brand">JEK <span>FREELANCE</span></div>
+            <small>ATELIER MOBILE • ID REKENING & KOMUNITAS</small>
+          </div>
+        </div>
+        <div class="row" style="gap:6px">
+          <button type="button" class="secondary small" onclick="toggleThemeMode()">${isDark ? '☀️' : '🌙'}</button>
+          <button type="button" class="secondary small" onclick="openRulesModal()">📜 ATURAN</button>
+        </div>
+      </header>
+
+      <div class="content">
+        ${m?.active ? `
+          <div class="maint-banner">
+            ${m.photo ? `<img class="thumb-photo" src="${esc(m.photo)}" alt="Maintenance">` : ''}
+            <div style="font-size:14px;font-weight:900">Layanan Sedang Dalam Mode Maintenance</div>
+            <div style="font-size:12px;margin-top:4px">${esc(m.reason)}</div>
+          </div>
+        ` : ''}
+
+        <div class="hero-atelier">
+          <div class="row between" style="position:relative;z-index:1">
+            <span class="tag">⚡ REFERRAL 1K + KOMISI 5%</span>
+            <span class="tag dark-tag">👑 ATELIER VIP</span>
+          </div>
+          <h1>Kerja cerdas, kirim saldo ID & chat WA.</h1>
+          <p style="margin:6px 0 0;font-size:12.5px;color:#CBD5E1;position:relative;z-index:1">
+            Punya ID Rekening sendiri, transfer sesama user otomatis, klaim event saldo, serta chat foto, VN & panggilan ala WhatsApp.
+          </p>
+        </div>
+
+        ${!authRulesRead ? `
+          <div class="auth-rules-card">
+            <div class="row between">
+              <span class="tag">📌 LANGKAH 1/2 • ATURAN RESMI</span>
+              <span style="font-size:11px;color:#94A3B8">KEAMANAN</span>
+            </div>
+            <h2 style="margin:10px 0 4px">Peraturan & Ketentuan Platform</h2>
+            <p style="margin:0;font-size:12px;color:#CBD5E1">Baca aturan di bawah ini lalu klik <b>MENGERTI</b> untuk membuka form Masuk atau Daftar.</p>
+
+            <div class="auth-rules-list">
+              ${db.rules.map(r => `
+                <div style="font-weight:900;font-size:12.5px">${esc(r.title)}</div>
+                <ul>${r.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+              `).join('')}
+            </div>
+
+            <button class="green full" onclick="acceptAuthRules()">MENGERTI & LANJUT KE LOGIN ✓</button>
+          </div>
+        ` : `
+          <div class="card">
+            <div class="row between" style="margin-bottom:10px">
+              <span class="tag ok">✓ ATURAN DISETUJUI</span>
+              <button type="button" class="secondary small" onclick="resetAuthRulesGate()">📜 LIHAT ATURAN</button>
+            </div>
+
+            <div class="tabs">
+              <button class="${authMode==='login'?'active':''}" onclick="setAuth('login')">🔐 MASUK (LOGIN)</button>
+              <button class="${authMode==='register'?'active':''}" onclick="setAuth('register')">✨ DAFTAR AKUN</button>
+            </div>
+
+            ${authMode==='login' ? `
+              <form onsubmit="login(event)">
+                <label>Username</label>
+                <input id="loginUser" placeholder="Masukkan @username kamu" required>
+                <label>Password</label>
+                <input id="loginPass" type="password" placeholder="Masukkan password" required>
+                <label>Kode Keamanan (Captcha)</label>
+                <div class="captcha-box">
+                  <div id="captchaDisplay" class="captcha-display"></div>
+                  <button type="button" class="secondary" onclick="refreshCaptcha()">↻</button>
+                </div>
+                <input id="captchaInput" placeholder="Ketik 5 kode di atas" style="margin-top:8px;text-transform:uppercase" maxlength="5" required autocomplete="off">
+                <button id="btnLogin" class="green full" style="margin-top:16px">MASUK KE APLIKASI →</button>
+              </form>
+            ` : `
+              <form onsubmit="register(event)">
+                <label>Nama Lengkap</label>
+                <input id="regName" placeholder="Nama lengkap" required maxlength="50">
+                <label>Username (Unik)</label>
+                <input id="regUser" placeholder="@username" required>
+                <label>Email Aktif (Unik)</label>
+                <input id="regEmail" type="email" placeholder="nama@email.com" required>
+                <label>Nomor DANA / HP Utama (Unik)</label>
+                <input id="regPhone" type="tel" placeholder="081234567890" required>
+                <label>Password (Min. 6 Karakter)</label>
+                <input id="regPass" type="password" minlength="6" placeholder="Buat password kuat" required>
+                <label>Kode Referral (Bonus Rp 1.000 + Komisi 5%)</label>
+                <input id="regRef" value="${esc(prefillRef)}" placeholder="Masukkan kode referral jika ada">
+                <label>Kode Keamanan (Captcha)</label>
+                <div class="captcha-box">
+                  <div id="captchaDisplay" class="captcha-display"></div>
+                  <button type="button" class="secondary" onclick="refreshCaptcha()">↻</button>
+                </div>
+                <input id="captchaInput" placeholder="Ketik 5 kode di atas" style="margin-top:8px;text-transform:uppercase" maxlength="5" required autocomplete="off">
+                <button id="btnRegister" class="green full" style="margin-top:16px">DAFTAR & DAPATKAN ID REKENING →</button>
+              </form>
+            `}
+          </div>
+        `}
+      </div>
+    </div>`;
+  if (authRulesRead) generateCaptcha();
+}
+
+window.acceptAuthRules = () => { authRulesRead = true; authRender(); };
+window.resetAuthRulesGate = () => { authRulesRead = false; authRender(); };
+window.setAuth = m => { authMode = m; authRender(); };
+
+window.login = async e => {
+  e.preventDefault();
+  if (!authRulesRead) return showBrutalAlert('BACA ATURAN DULU', 'Klik MENGERTI setelah membaca peraturan terlebih dahulu.', 'info');
+  if (isBusy) return;
+
+  let un = $('#loginUser').value.trim().toLowerCase();
+  if (!un.startsWith('@')) un = '@' + un;
+  const pw = $('#loginPass').value;
+  const cap = $('#captchaInput').value.trim().toUpperCase();
+
+  const attempt = db.loginAttempts[un] || { fails: 0, lockUntil: 0 };
+  if (attempt.lockUntil && Date.now() < attempt.lockUntil) {
+    const sisaDetik = Math.ceil((attempt.lockUntil - Date.now()) / 1000);
+    return showBrutalAlert('AKUN DIKUNCI SEMENTARA', `Terlalu banyak percobaan gagal untuk <b>${esc(un)}</b>. Coba lagi dalam <b>${sisaDetik} detik</b>.`, 'no');
+  }
+
+  if (cap !== currentCaptcha) {
+    generateCaptcha();
+    return showBrutalAlert('CAPTCHA SALAH', 'Kode keamanan tidak cocok.', 'no');
+  }
+
+  isBusy = true;
+  const btn = $('#btnLogin');
+  if (btn) { btn.disabled = true; btn.textContent = 'MEMVERIFIKASI...'; }
+
+  const u = db.users.find(x => x.username.toLowerCase() === un);
+  const passOk = u ? await verifyPass(pw, u.password) : false;
+
+  isBusy = false;
+  if (btn) { btn.disabled = false; btn.textContent = 'MASUK KE APLIKASI →'; }
+
+  if (!u || !passOk) {
+    attempt.fails += 1;
+    if (attempt.fails >= 5) {
+      attempt.lockUntil = Date.now() + 60 * 1000;
+      attempt.fails = 0;
+      addSecurityLog('BRUTE_FORCE_LOCK', `Percobaan login gagal berulang pada ${un}`);
+    }
+    db.loginAttempts[un] = attempt;
+    save();
+    generateCaptcha();
+    return showBrutalAlert('LOGIN GAGAL', 'Username atau password salah.', 'no');
+  }
+
+  if (!u.password.startsWith('sha256:')) u.password = await hashPass(pw);
+  if (!u.accountId) u.accountId = makeAccountId(u.id + u.username);
+  delete db.loginAttempts[un];
+  syncCommunityMembership();
+  addSecurityLog('LOGIN_SUCCESS', `${u.username} (${u.role}) masuk ke sistem`);
+  save();
+
+  current = u.id;
+  activeChat = null;
+  pendingChatPhoto = '';
+  pendingReplyTo = null;
+  if (isRealAdmin(u)) page = 'adminJobs';
+  else if (isCsStaff(u)) page = 'csDesk';
+  else page = 'home';
+
+  render();
+  startBannerAuto();
+
+  const unreadNotifs = db.notifications.filter(n => n.userId === current && !n.read);
+  if (unreadNotifs.length) showToast(unreadNotifs[0].title, unreadNotifs[0].text, unreadNotifs[0].type);
+};
+
+window.register = async e => {
+  e.preventDefault();
+  if (!authRulesRead) return showBrutalAlert('BACA ATURAN DULU', 'Klik MENGERTI setelah membaca peraturan terlebih dahulu.', 'info');
+  if (isBusy) return;
+
+  const cap = $('#captchaInput').value.trim().toUpperCase();
+  if (cap !== currentCaptcha) {
+    generateCaptcha();
+    return showBrutalAlert('CAPTCHA SALAH', 'Kode keamanan tidak cocok.', 'no');
+  }
+
+  const name = $('#regName').value.trim();
+  let username = $('#regUser').value.trim().toLowerCase();
+  if (!username.startsWith('@')) username = '@' + username;
+  const email = $('#regEmail').value.trim().toLowerCase();
+  const phone = normalizePhone($('#regPhone').value);
+  const password = $('#regPass').value;
+  const ref = $('#regRef').value.trim().toUpperCase();
+
+  if (!/^@[a-z0-9_]{3,20}$/.test(username)) {
+    return showBrutalAlert('USERNAME TIDAK VALID', 'Username harus 3–20 karakter (huruf kecil, angka, atau underscore _).', 'no');
+  }
+  if (phone.length < 9 || phone.length > 15) {
+    return showBrutalAlert('NOMOR TIDAK VALID', 'Masukkan nomor DANA / HP yang valid (9–15 digit angka).', 'no');
+  }
+  if (db.users.some(u => u.username.toLowerCase() === username)) {
+    generateCaptcha();
+    return showBrutalAlert('USERNAME SUDAH DIPAKAI', `Username <b>${esc(username)}</b> sudah digunakan akun lain.`, 'no');
+  }
+  if (db.users.some(u => u.email.toLowerCase() === email)) {
+    generateCaptcha();
+    return showBrutalAlert('EMAIL SUDAH TERDAFTAR', `Email <b>${esc(email)}</b> sudah terdaftar.`, 'no');
+  }
+  const phoneUsed = db.users.some(u =>
+    normalizePhone(u.phone) === phone ||
+    (u.banks && u.banks.some(b => normalizePhone(b.number) === phone))
+  );
+  if (phoneUsed) {
+    generateCaptcha();
+    return showBrutalAlert('NOMOR SUDAH TERDAFTAR', `Nomor <b>${esc(phone)}</b> sudah digunakan pengguna lain.`, 'no');
+  }
+
+  const parent = db.users.find(u => u.referral.toUpperCase() === ref);
+  if (ref && !parent) return showBrutalAlert('REFERRAL TIDAK DITEMUKAN', 'Kode referral tidak valid.', 'no');
+
+  isBusy = true;
+  const btn = $('#btnRegister');
+  if (btn) { btn.disabled = true; btn.textContent = 'MEMBUAT AKUN...'; }
+
+  const hashedPw = await hashPass(password);
+  const newId = uid('USR');
+  const accountId = makeAccountId(username.replace('@', '') + Date.now().toString().slice(-3));
+  const u = {
+    id: newId, accountId, name, username, email, phone, password: hashedPw,
+    role: 'user', isSuperAdmin: false, balance: 0, commissionEarned: 0,
+    referral: 'JEK' + Math.random().toString(36).slice(2, 7).toUpperCase(),
+    referredBy: parent?.id || '', bio: '', avatar: '', profilesExtra: [],
+    banks: [{ type: 'DANA', name, number: phone }], created: nowStr()
+  };
+
+  db.users.push(u);
+  syncCommunityMembership();
+
+  if (parent) {
+    parent.balance += REF_BONUS;
+    parent.commissionEarned = (parent.commissionEarned || 0) + REF_BONUS;
+    notifyUser(parent.id, `🎁 Bonus Referral +${money(REF_BONUS)}!`, `${name} (${username}) mendaftar lewat referral kamu. Bonus ${money(REF_BONUS)} masuk + komisi 5% tiap job di-ACC!`, 'ok');
+    publishChannelActivity('REFERRAL', '🎁 BONUS REFERRAL', `${parent.name} (${parent.username}) mendapat bonus undangan ${money(REF_BONUS)} dari referral ${username}!`, parent.id);
+  }
+
+  db.groupMessages.push({
+    id: uid('GMSG'), groupId: 'GRP-COMMUNITY', senderId: 'admin',
+    text: `👋 Selamat datang ${name} (${username}) • ID Rekening ${accountId} di Grup Komunitas JEK FREELANCE!`,
+    photo: '', audioLabel: '', replyTo: null, date: nowStr(), time: timeOnly(), createdAt: Date.now()
+  });
+
+  notifyUser(newId, '🎉 Selamat Bergabung!', `Akun dibuat! ID Rekening kamu: ${accountId}.`, 'ok');
+  addSecurityLog('REGISTER_USER', `Akun baru terdaftar: ${username} (${accountId})`);
+  save();
+
+  isBusy = false;
+  current = u.id;
+  activeChat = null;
+  pendingChatPhoto = '';
+  pendingReplyTo = null;
+  page = 'home';
+  render();
+  startBannerAuto();
+};
+
+/* ==================== SEPARATED NAVIGATION FOR ADMIN, CS, AND MEMBER ==================== */
+function getUnreadDmTotal(userId) {
+  return db.dmMessages.filter(m => m.toId === userId && !m.read).length;
+}
+
+function getNavItems() {
+  const u = me();
+  const unreadDm = getUnreadDmTotal(u.id);
+
+  if (isRealAdmin(u)) {
+    const pendingJobs = db.submissions.filter(x => x.status === 'PENDING').length;
+    const pendingTx = db.deposits.filter(x => x.status === 'PENDING').length + db.withdrawals.filter(x => x.status === 'PENDING').length;
+    return [
+      { id: 'adminTx', icon: '💳', label: 'Keuangan', badge: pendingTx },
+      { id: 'social', icon: '💬', label: 'Komunitas', badge: unreadDm },
+      { id: 'adminJobs', icon: '👑', label: 'ACC Job', badge: pendingJobs, fab: true },
+      { id: 'adminUsers', icon: '🛡️', label: 'User & Tim', badge: 0 },
+      { id: 'adminSettings', icon: '⚙️', label: 'Sistem', badge: 0 }
+    ];
+  }
+
+  if (isCsStaff(u)) {
+    const pendingJobs = db.submissions.filter(x => x.status === 'PENDING').length;
+    return [
+      { id: 'csDesk', icon: '🎧', label: 'Meja CS', badge: unreadDm },
+      { id: 'social', icon: '💬', label: 'Chat User', badge: unreadDm },
+      { id: 'csJobs', icon: '📋', label: 'Cek Job', badge: pendingJobs, fab: true },
+      { id: 'csUsers', icon: '👥', label: 'Data User', badge: 0 },
+      { id: 'csSettings', icon: '🎨', label: 'Tampilan', badge: 0 }
+    ];
+  }
+
+  return [
+    { id: 'home', icon: '🏠', label: 'Beranda', badge: 0 },
+    { id: 'jobs', icon: '💼', label: 'Kerja', badge: 0 },
+    { id: 'post', icon: '➕', label: 'Buat Job', badge: 0, fab: true },
+    { id: 'social', icon: '💬', label: 'Komunitas', badge: unreadDm },
+    { id: 'wallet', icon: '💰', label: 'Dompet', badge: 0 }
+  ];
+}
+
+function render() {
+  if (!current || !me()) { current = null; authRender(); return; }
+  applyTheme();
+  const u = me();
+  const nav = getNavItems();
+  const unreadNotifs = db.notifications.filter(n => n.userId === u.id && !n.read).length;
+  const isDark = db.settings?.theme === 'dark';
+
+  const roleSubtitle = isRealAdmin(u)
+    ? `👑 SUPER ADMIN • ${u.username}`
+    : isCsStaff(u)
+      ? `🎧 MENU KHUSUS CS • ${u.username}`
+      : `✨ ${u.name.toUpperCase()} • ${u.accountId}`;
+
+  $('#root').innerHTML = `
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-row">
+          ${renderAppLogoHTML()}
+          <div style="min-width:0">
+            <div class="brand">JEK <span>FREELANCE</span></div>
+            <small>${esc(roleSubtitle)}</small>
+          </div>
+        </div>
+        <div class="row" style="gap:5px">
+          <button type="button" class="secondary small" onclick="toggleThemeMode()" title="Mode Gelap/Terang">${isDark ? '☀️' : '🌙'}</button>
+          ${!isAnyStaff(u) ? `
+            <button type="button" class="secondary small" style="position:relative" onclick="openNotificationsModal()">
+              🔔${unreadNotifs > 0 ? `<span style="background:#F43F5E;color:#fff;padding:1px 5px;border-radius:999px;margin-left:2px">${unreadNotifs}</span>` : ''}
+            </button>
+            <button type="button" class="secondary small" onclick="go('profile')">⚙️ AKUN</button>
+          ` : `
+            <button type="button" class="${db.maintenance.active?'danger':'secondary'} small" onclick="go(isRealAdmin(me())?'adminSettings':'csSettings')">
+              ${db.maintenance.active ? '🛠 ON' : '🛠'}
+            </button>
+          `}
+          <button type="button" class="danger small" onclick="logout()">KELUAR</button>
+        </div>
+      </header>
+
+      <main class="content" id="content">${renderPage()}</main>
+
+      <nav class="bottom-nav">
+        ${nav.map(item => `
+          <button type="button" class="nav-btn ${page === item.id ? 'active' : ''} ${item.fab ? 'center-fab' : ''}" onclick="go('${item.id}')">
+            ${item.badge > 0 ? `<span class="badge-dot">${item.badge}</span>` : ''}
+            <div class="nav-icon">${item.icon}</div>
+            <span>${item.label}</span>
+          </button>
+        `).join('')}
+      </nav>
+    </div>`;
+
+  const cb = $('#waChatCanvas');
+  if (cb) cb.scrollTop = cb.scrollHeight;
+}
+
+window.logout = () => {
+  if (bannerTimer) clearInterval(bannerTimer);
+  current = null; activeChat = null; pendingChatPhoto = ''; pendingReplyTo = null; page = 'home';
+  authRender();
+};
+
+window.go = p => {
+  page = p;
+  if (p !== 'social') { activeChat = null; pendingChatPhoto = ''; pendingReplyTo = null; }
+  render();
+};
+
+function renderPage() {
+  const u = me();
+  if (page === 'social') return socialHubPage();
+
+  if (isRealAdmin(u)) {
+    if (!page.startsWith('admin')) page = 'adminJobs';
+    switch (page) {
+      case 'adminJobs': return adminJobsPage();
+      case 'adminTx': return adminTxPage();
+      case 'adminUsers': return adminUsersPage();
+      case 'adminSettings': return adminSettingsPage();
+      default: return adminJobsPage();
+    }
+  }
+
+  if (isCsStaff(u)) {
+    if (!page.startsWith('cs')) page = 'csDesk';
+    switch (page) {
+      case 'csDesk': return csDeskPage();
+      case 'csJobs': return csJobsPage();
+      case 'csUsers': return csUsersPage();
+      case 'csSettings': return csSettingsPage();
+      default: return csDeskPage();
+    }
+  }
+
+  if (page.startsWith('admin') || page.startsWith('cs')) page = 'home';
+  switch (page) {
+    case 'home': return homePage();
+    case 'jobs': return jobsPage();
+    case 'post': return postPage();
+    case 'wallet': return walletPage();
+    case 'profile': return profilePage();
+    default: return homePage();
+  }
+}
+
+function maintenanceGuardHTML(actionLabel) {
+  const m = db.maintenance;
+  return `
+    <div class="maint-banner">
+      ${m.photo ? `<img class="thumb-photo" src="${esc(m.photo)}" alt="Maintenance">` : ''}
+      <div style="font-size:15px;font-weight:900">${esc(actionLabel)} Dikunci Sementara</div>
+      <div style="font-size:12.5px;margin-top:5px">${esc(m.reason)}</div>
+      <div style="font-size:11px;margin-top:8px;background:rgba(0,0,0,0.28);padding:7px 10px;border-radius:8px">
+        Saldo aman tersimpan. Fitur akan aktif kembali otomatis setelah mode Maintenance dimatikan.
+      </div>
+    </div>
+  `;
+}
+
+window.openNotificationsModal = () => {
+  const list = db.notifications.filter(n => n.userId === current);
+  db.notifications.forEach(n => { if (n.userId === current) n.read = true; });
+  save(); render();
+  showModal('🔔 NOTIFIKASI WEBSITE', list.length ? list.map(n => `
+    <div class="item-row">
+      <div class="row between"><b style="font-size:13px">${esc(n.title)}</b><span class="muted" style="font-size:10px">${esc(n.date)}</span></div>
+      <div style="font-size:12.5px;margin-top:4px">${esc(n.text)}</div>
+    </div>
+  `).join('') : `<div class="empty">Belum ada notifikasi baru.</div>`);
+};
+
+/* ==================== WHATSAPP-LIKE KOMUNITAS ==================== */
+function getAutoHelpReply(rawText) {
+  const t = String(rawText || '').toLowerCase();
+  if (t.includes('id') || t.includes('rekening') || t.includes('transfer') || t.includes('tf')) {
+    return '🤖 Asisten Otomatis:\n• Setiap akun punya ID Rekening (contoh: JEKID-XXXXXX).\n• Buka menu Dompet → Transfer ID Rekening.\n• Biaya admin transfer Rp 1.000 & saldo masuk otomatis!';
+  }
+  if (t.includes('deposit') || t.includes('qris') || t.includes('isi saldo')) {
+    return '🤖 Asisten Otomatis:\n1. Buka menu Dompet → scan QRIS resmi.\n2. Isi nominal (min. Rp 1.000) & upload foto bukti transfer.\n3. Tunggu ACC Admin.';
+  }
+  if (t.includes('tarik') || t.includes('withdraw') || t.includes('wd') || t.includes('cair')) {
+    return '🤖 Asisten Otomatis:\n1. Simpan rekening/e-wallet di Dompet.\n2. Ajukan Tarik Saldo (min. Rp 1.000, biaya admin Rp 1.000).\n3. Jika Maintenance aktif, fitur dikunci sementara.';
+  }
+  if (t.includes('referral') || t.includes('undang') || t.includes('komisi')) {
+    return '🤖 Asisten Otomatis:\nDapatkan bonus Rp 1.000 per teman mendaftar + komisi 5% otomatis setiap teman referral di-ACC mengerjakan job!';
+  }
+  if (t.includes('job') || t.includes('kerja') || t.includes('tugas') || t.includes('acc')) {
+    return '🤖 Asisten Otomatis:\nBuka menu Kerja → pilih job → buka link tugas → upload screenshot bukti → tunggu ACC.';
+  }
+  if (t.includes('event') || t.includes('hadiah')) {
+    return '🤖 Asisten Otomatis:\nCek Event Hadiah Saldo di Beranda! Penuhi target job ACC lalu tekan Klaim Saldo.';
+  }
+  return '🤖 Asisten Otomatis:\nKetik kata kunci: "id rekening", "transfer", "deposit", "tarik", "referral", "job", atau "event" untuk panduan cepat.';
+}
+
+function openLiveChannelDirect() { page = 'social'; waTab = 'channels'; activeChat = { type: 'channel', id: 'CHN-LIVE' }; pendingChatPhoto = ''; pendingReplyTo = null; render(); }
+function openCommunityGroupDirect() { page = 'social'; waTab = 'groups'; activeChat = { type: 'group', id: 'GRP-COMMUNITY' }; pendingChatPhoto = ''; pendingReplyTo = null; render(); }
+function openHelpBotDirect() { page = 'social'; waTab = 'chats'; activeChat = { type: 'dm', id: 'BOT-HELP' }; pendingChatPhoto = ''; pendingReplyTo = null; render(); }
+window.openLiveChannelDirect = openLiveChannelDirect;
+window.openCommunityGroupDirect = openCommunityGroupDirect;
+window.openHelpBotDirect = openHelpBotDirect;
+
+window.setReplyTarget = (senderName, previewText) => {
+  pendingReplyTo = { senderName, text: String(previewText || 'Lampiran media').slice(0, 90) };
+  render();
+  const inp = $('#waMsgInput');
+  if (inp) inp.focus();
+};
+window.clearReplyTarget = () => { pendingReplyTo = null; render(); };
+
+window.deleteChatMessage = (storeType, msgId) => {
+  if (storeType === 'dm') db.dmMessages = db.dmMessages.filter(m => m.id !== msgId);
+  else if (storeType === 'group') db.groupMessages = db.groupMessages.filter(m => m.id !== msgId);
+  save(); render();
+  showToast('🗑️ Pesan Dihapus', 'Pesan telah dihapus dari percakapan.', 'info');
+};
+
+window.startWaCallModal = (targetName, isVideo) => {
+  const kindLabel = isVideo ? '📹 PANGGILAN VIDEO (VC)' : '📞 PANGGILAN SUARA (CALL)';
+  showModal(kindLabel, `
+    <div style="text-align:center;padding:14px 6px">
+      <div class="wa-avatar" style="width:74px;height:74px;font-size:26px;margin:0 auto 12px">${isVideo ? '📹' : '📞'}</div>
+      <div style="font-size:16px;font-weight:900">${esc(targetName)}</div>
+      <div class="muted" style="margin-top:4px">Menghubungkan panggilan ${isVideo ? 'video' : 'suara'} real-time...</div>
+      <div style="margin-top:14px;background:var(--surface-2);border:1.5px solid var(--border-soft);border-radius:12px;padding:10px;font-size:12px">
+        🎤 Mikrofon Aktif ${isVideo ? '• 📷 Kamera Aktif' : ''} • Koneksi Terenkripsi
+      </div>
+      <div class="row" style="margin-top:16px">
+        <button class="green" style="flex:1" onclick="showToast('🔊 Terhubung','Panggilan dengan ${esc(targetName)} sedang berlangsung.','ok')">🔊 SPEAKER</button>
+        <button class="danger" style="flex:1" onclick="closeModal()">📵 TUTUP</button>
+      </div>
+    </div>
+  `);
+};
+
+window.toggleVoiceNoteRecord = sendHandlerExpr => {
+  if (!isRecordingVn) {
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder) {
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+        vnChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = ev => { if (ev.data.size > 0) vnChunks.push(ev.data); };
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(vnChunks, { type: 'audio/webm' });
+          const reader = new FileReader();
+          reader.onload = () => {
+            window.__pendingVnData = { audioUrl: reader.result, label: '🎤 Voice Note (' + timeOnly() + ')' };
+            eval(sendHandlerExpr + '(null, true)');
+          };
+          reader.readAsDataURL(blob);
+        };
+        mediaRecorder.start();
+        isRecordingVn = true; render();
+        showToast('🎙️ Merekam VN', 'Klik tombol VN lagi untuk mengirim voice note.', 'info');
+      }).catch(() => {
+        window.__pendingVnData = { audioUrl: '', label: '🎤 Voice Note • 0:05' };
+        eval(sendHandlerExpr + '(null, true)');
+      });
+    } else {
+      window.__pendingVnData = { audioUrl: '', label: '🎤 Voice Note • 0:05' };
+      eval(sendHandlerExpr + '(null, true)');
+    }
+  } else {
+    isRecordingVn = false;
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+    else { window.__pendingVnData = { audioUrl: '', label: '🎤 Voice Note • 0:06' }; eval(sendHandlerExpr + '(null, true)'); }
+    render();
+  }
+};
+
+function renderMsgMediaAndQuote(m) {
+  const quoteHtml = m.replyTo ? `<div class="wa-reply-quote"><b>↩ ${esc(m.replyTo.senderName)}</b>: ${esc(m.replyTo.text)}</div>` : '';
+  const photoHtml = m.photo ? `<img class="wa-photo" src="${esc(m.photo)}" alt="Foto" onclick="openPhotoLightbox(this.src)">` : '';
+  const vnHtml = m.audioLabel
+    ? `<div class="wa-vn-box"><span>🎙️</span><div style="flex:1"><b style="font-size:12px">${esc(m.audioLabel)}</b>${m.audioUrl ? `<audio controls src="${esc(m.audioUrl)}" style="width:100%;height:28px;margin-top:4px"></audio>` : `<div class="muted" style="font-size:10.5px">Pesan suara terkirim</div>`}</div></div>`
+    : '';
+  const textHtml = m.text ? `<div>${esc(m.text)}</div>` : '';
+  return quoteHtml + photoHtml + vnHtml + textHtml;
+}
+
+function waComposerBarHTML(placeholderText, submitHandlerExpr, storeKey) {
+  return `
+    <div class="wa-composer-wrap">
+      ${pendingReplyTo ? `
+        <div class="wa-reply-banner">
+          <div><b>↩ Balas ${esc(pendingReplyTo.senderName)}:</b> ${esc(pendingReplyTo.text)}</div>
+          <button type="button" class="danger small" style="padding:2px 7px" onclick="clearReplyTarget()">✕</button>
+        </div>
+      ` : ''}
+      ${pendingChatPhoto ? `
+        <div style="position:relative;display:inline-block;margin-bottom:8px">
+          <img src="${esc(pendingChatPhoto)}" alt="Preview Foto" style="height:82px;border-radius:10px;border:2px solid #0B1120;display:block">
+          <button type="button" class="danger small" style="position:absolute;top:-6px;right:-6px;padding:2px 6px" onclick="clearPendingChatPhoto()">✕</button>
+        </div>
+      ` : ''}
+      <form class="wa-input-bar" onsubmit="${submitHandlerExpr}">
+        <label style="margin:0;cursor:pointer;flex-shrink:0" title="Kirim Foto">
+          <span class="button secondary small" style="padding:9px 10px">📷</span>
+          <input type="file" accept="image/*" style="display:none" onchange="onChatPhotoSelected(this)">
+        </label>
+        <button type="button" class="${isRecordingVn ? 'danger' : 'purple'} small" style="padding:9px 10px" title="Voice Note" onclick="toggleVoiceNoteRecord('${submitHandlerExpr.replace(/\(event.*$/,'')}')">
+          ${isRecordingVn ? '⏹' : '🎙️'}
+        </button>
+        <input type="text" id="waMsgInput" placeholder="${esc(placeholderText)}" maxlength="600" autocomplete="off">
+        <button type="submit" class="wa small" style="padding:10px 12px;border-radius:999px">KIRIM ➤</button>
+      </form>
+      <div class="muted" style="font-size:10px;margin-top:5px">
+        ${storeKey === 'bot' ? 'Asisten cerdas siap membantu kapan saja' : 'Klik 📷 untuk foto • 🎙️ untuk VN • ↩ untuk balas • 🗑️ untuk hapus pesan'}
+      </div>
+    </div>
+  `;
+}
+
+function socialHubPage() {
+  const u = me();
+  if (activeChat) {
+    if (activeChat.id === 'BOT-HELP') return renderHelpBotThread();
+    if (activeChat.type === 'dm') return renderDmThread(activeChat.id);
+    if (activeChat.type === 'group') return renderGroupThread(activeChat.id);
+    if (activeChat.type === 'channel') return renderChannelThread(activeChat.id);
+  }
+
+  const unreadDm = getUnreadDmTotal(u.id);
+  const myGroups = db.groups.filter(g => g.members.includes(u.id) || g.isCommunity);
+  const allChannels = db.channels;
+  const allOthers = db.users.filter(x => x.id !== u.id);
+
+  const dmPartners = allOthers.map(other => {
+    const msgs = db.dmMessages.filter(m => (m.fromId === u.id && m.toId === other.id) || (m.fromId === other.id && m.toId === u.id)).sort((a, b) => a.createdAt - b.createdAt);
+    const last = msgs[msgs.length - 1] || null;
+    const unread = msgs.filter(m => m.fromId === other.id && m.toId === u.id && !m.read).length;
+    return { user: other, last, unread };
+  }).filter(item => item.last || isAnyStaff(item.user)).sort((a, b) => (b.last?.createdAt || 0) - (a.last?.createdAt || 0));
+
+  return `
+    <div class="section-title" style="margin-top:4px">
+      <span>💬 KOMUNITAS & PESAN</span>
+      <button class="wa small" onclick="openCreateGroupModal()">➕ GRUP</button>
+    </div>
+
+    <div class="tabs">
+      <button class="${waTab==='chats'?'active':''}" onclick="setWaTab('chats')">CHAT (${unreadDm > 0 ? unreadDm + ' BARU' : dmPartners.length + 1})</button>
+      <button class="${waTab==='groups'?'active':''}" onclick="setWaTab('groups')">GRUP (${myGroups.length})</button>
+      <button class="${waTab==='channels'?'active':''}" onclick="setWaTab('channels')">CHANNEL (${allChannels.length})</button>
+      <button class="${waTab==='contacts'?'active':''}" onclick="setWaTab('contacts')">USER (${allOthers.length})</button>
+    </div>
+
+    <div class="wa-shell">
+      <div class="wa-header">
+        <div>
+          <div style="font-weight:900;font-size:15px">💬 JEK KOMUNITAS PRO</div>
+          <div style="font-size:11px;opacity:.9">Foto • Voice Note • Reply • Hapus • Call/VC</div>
+        </div>
+        <button class="small" onclick="openLiveChannelDirect()">📡 LIVE</button>
+      </div>
+
+      ${waTab === 'chats' ? `
+        <div class="wa-list-item" onclick="openHelpBotDirect()">
+          <div class="wa-avatar bot-av">🤖<span class="wa-online-dot"></span></div>
+          <div style="flex:1;min-width:0">
+            <div class="row between">
+              <div class="row" style="gap:5px"><b style="font-size:13.5px">Asisten Bantuan Pintar</b><span class="tag info">AUTO-BOT</span></div>
+              <span class="muted" style="font-size:10px">24/7</span>
+            </div>
+            <div class="muted" style="margin-top:3px">Panduan instan ID rekening, transfer, deposit, tarik, event & referral.</div>
+          </div>
+        </div>
+
+        ${dmPartners.map(item => `
+          <div class="wa-list-item" onclick="openWaThread('dm','${item.user.id}')">
+            <div class="wa-avatar">${esc(initials(item.user.name))}<span class="wa-online-dot"></span></div>
+            <div style="flex:1;min-width:0">
+              <div class="row between">
+                <div class="row" style="gap:5px;min-width:0"><b style="font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(item.user.name)}</b>${roleBadgeHTML(item.user)}</div>
+                <span class="muted" style="font-size:10px">${item.last ? esc(item.last.time) : 'Baru'}</span>
+              </div>
+              <div class="row between" style="margin-top:3px">
+                <div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:85%">
+                  ${item.last ? (item.last.fromId === u.id ? '✓✓ ' : '') + (item.last.photo ? '📷 Foto ' : '') + (item.last.audioLabel ? '🎙️ VN ' : '') + esc(item.last.text || '') : 'Ketuk untuk mulai chat...'}
+                </div>
+                ${item.unread > 0 ? `<span class="tag no">${item.unread}</span>` : ''}
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      ` : ''}
+
+      ${waTab === 'groups' ? `
+        <div style="padding:10px 12px;background:var(--surface-2);border-bottom:1.5px solid var(--border-soft)" class="row between">
+          <span class="muted">Grup Komunitas & Grup Diskusi</span>
+          <button class="wa small" onclick="openCreateGroupModal()">➕ BUAT GRUP</button>
+        </div>
+        ${myGroups.map(g => {
+          const gMsgs = db.groupMessages.filter(m => m.groupId === g.id).sort((a, b) => a.createdAt - b.createdAt);
+          const last = gMsgs[gMsgs.length - 1];
+          const lastSender = last ? userBy(last.senderId) : null;
+          return `
+            <div class="wa-list-item" onclick="openWaThread('group','${g.id}')">
+              <div class="wa-avatar group-av">👥</div>
+              <div style="flex:1;min-width:0">
+                <div class="row between">
+                  <b style="font-size:13.5px">${esc(g.name)}</b>
+                  ${g.isCommunity ? `<span class="tag ok">RESMI</span>` : `<span class="tag info">${g.members.length} ANGGOTA</span>`}
+                </div>
+                <div class="muted" style="margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+                  ${last ? `<b>${esc(lastSender?.name || 'User')}:</b> ${last.photo ? '📷 Foto ' : ''}${last.audioLabel ? '🎙️ VN ' : ''}${esc(last.text || '')}` : esc(g.desc)}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      ` : ''}
+
+      ${waTab === 'channels' ? `
+        ${isAnyStaff(u) ? `
+          <div style="padding:10px 12px;background:var(--surface-2);border-bottom:1.5px solid var(--border-soft)" class="row between">
+            <span class="muted">Buat Channel Informasi</span>
+            <button class="blue small" onclick="openCreateChannelModal()">➕ CHANNEL</button>
+          </div>
+        ` : ''}
+        ${allChannels.map(ch => {
+          const posts = db.channelPosts.filter(p => p.channelId === ch.id).sort((a, b) => b.createdAt - a.createdAt);
+          const latest = posts[0];
+          return `
+            <div class="wa-list-item" onclick="openWaThread('channel','${ch.id}')">
+              <div class="wa-avatar chan-av">📡</div>
+              <div style="flex:1;min-width:0">
+                <div class="row between"><b style="font-size:13.5px">${esc(ch.name)}</b><span class="tag ok">${ch.subscribers.length} PENGIKUT</span></div>
+                <div class="muted" style="margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${latest ? `[${esc(latest.badgeText)}] ${esc(latest.text)}` : esc(ch.desc)}</div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      ` : ''}
+
+      ${waTab === 'contacts' ? `
+        <div style="padding:10px 12px;background:var(--surface-2);border-bottom:1.5px solid var(--border-soft)">
+          <input id="waContactSearch" placeholder="Cari nama atau @username untuk chat..." oninput="filterWaContacts()">
+        </div>
+        <div id="waContactList">${renderWaContactRows(allOthers)}</div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function renderHelpBotThread() {
+  const u = me();
+  const botKey = 'BOT_' + u.id;
+  const msgs = db.dmMessages.filter(m => (m.fromId === u.id && m.toId === botKey) || (m.fromId === botKey && m.toId === u.id)).sort((a, b) => a.createdAt - b.createdAt);
+  return `
+    <div class="wa-shell">
+      <div class="wa-header">
+        <div class="row" style="gap:9px">
+          <button class="secondary small" onclick="backToWaList()">←</button>
+          <div class="wa-avatar bot-av" style="width:38px;height:38px">🤖<span class="wa-online-dot"></span></div>
+          <div><b style="font-size:14px">Asisten Bantuan Pintar</b><div style="font-size:10.5px;color:#E9D5FF">Balasan Otomatis • Panduan Lengkap</div></div>
+        </div>
+      </div>
+      <div class="wa-chat-canvas" id="waChatCanvas">
+        <div class="wa-msg bot">
+          <div class="wa-sender">🤖 Asisten JEK FREELANCE</div>
+          Halo ${esc(u.name)}! Pilih topik cepat di bawah atau ketik pertanyaanmu:
+          <div class="row wrap-flex" style="margin-top:8px;gap:5px">
+            <button type="button" class="small secondary" onclick="quickBotAsk('ID rekening & transfer')">ID Rekening</button>
+            <button type="button" class="small secondary" onclick="quickBotAsk('Cara deposit QRIS')">Deposit</button>
+            <button type="button" class="small secondary" onclick="quickBotAsk('Cara tarik saldo')">Tarik</button>
+            <button type="button" class="small secondary" onclick="quickBotAsk('Bonus referral & komisi')">Referral</button>
+            <button type="button" class="small secondary" onclick="quickBotAsk('Info event hadiah saldo')">Event</button>
+          </div>
+        </div>
+        ${msgs.map(m => `
+          <div class="wa-msg ${m.fromId === u.id ? 'me' : 'bot'}">
+            ${renderMsgMediaAndQuote(m)}
+            <div class="wa-meta">
+              <span>${esc(m.time || m.date)}</span>
+              ${m.fromId === u.id ? `<span class="wa-msg-actions"><span onclick="deleteChatMessage('dm','${m.id}')" title="Hapus">🗑️</span></span>` : ''}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      ${waComposerBarHTML('Tanya bantuan (id rekening, transfer, deposit, tarik)...', 'sendHelpBotMessage(event)', 'bot')}
+    </div>
+  `;
+}
+
+function dispatchBotReply(userText, isVn = false) {
+  const u = me(); const botKey = 'BOT_' + u.id; const now = Date.now();
+  const photo = pendingChatPhoto || '';
+  const vnObj = isVn && window.__pendingVnData ? window.__pendingVnData : null;
+  pendingChatPhoto = ''; const replySnap = pendingReplyTo; pendingReplyTo = null; window.__pendingVnData = null;
+  const finalText = userText || (photo ? 'Mengirim foto' : (vnObj ? vnObj.label : ''));
+  db.dmMessages.push({ id: uid('DM'), fromId: u.id, toId: botKey, text: finalText, photo, audioLabel: vnObj ? vnObj.label : '', audioUrl: vnObj ? vnObj.audioUrl : '', replyTo: replySnap, date: nowStr(), time: timeOnly(), read: true, createdAt: now });
+  db.dmMessages.push({ id: uid('DM'), fromId: botKey, toId: u.id, text: getAutoHelpReply(finalText), photo: '', audioLabel: '', audioUrl: '', replyTo: null, date: nowStr(), time: timeOnly(), read: true, createdAt: now + 5 });
+  save(); render();
+}
+window.sendHelpBotMessage = (e, isVn = false) => { if (e && e.preventDefault) e.preventDefault(); const text = ($('#waMsgInput')?.value || '').trim(); if (!text && !pendingChatPhoto && !isVn) return; dispatchBotReply(text, isVn); };
+window.quickBotAsk = q => dispatchBotReply(q, false);
+
+function renderWaContactRows(list) {
+  return list.length ? list.map(other => `
+    <div class="wa-list-item" onclick="openWaThread('dm','${other.id}')">
+      <div class="wa-avatar">${esc(initials(other.name))}<span class="wa-online-dot"></span></div>
+      <div style="flex:1">
+        <div class="row between"><b>${esc(other.name)}</b>${roleBadgeHTML(other)}</div>
+        <div class="muted">${esc(other.username)} • ID: ${esc(other.accountId || '-')}</div>
+      </div>
+    </div>
+  `).join('') : `<div class="empty">User tidak ditemukan.</div>`;
+}
+window.filterWaContacts = () => {
+  const q = ($('#waContactSearch')?.value || '').toLowerCase();
+  const others = db.users.filter(x => x.id !== current && (x.name + ' ' + x.username + ' ' + x.role + ' ' + (x.accountId || '')).toLowerCase().includes(q));
+  const el = $('#waContactList'); if (el) el.innerHTML = renderWaContactRows(others);
+};
+window.setWaTab = t => { waTab = t; activeChat = null; pendingChatPhoto = ''; pendingReplyTo = null; render(); };
+window.openWaThread = (type, id) => {
+  activeChat = { type, id }; pendingChatPhoto = ''; pendingReplyTo = null;
+  if (type === 'dm') { db.dmMessages.forEach(m => { if (m.fromId === id && m.toId === current) m.read = true; }); save(); }
+  render();
+};
+window.backToWaList = () => { activeChat = null; pendingChatPhoto = ''; pendingReplyTo = null; render(); };
+
+function renderDmThread(partnerId) {
+  const u = me(); const partner = userBy(partnerId);
+  if (!partner) { activeChat = null; return socialHubPage(); }
+  const msgs = db.dmMessages.filter(m => (m.fromId === u.id && m.toId === partner.id) || (m.fromId === partner.id && m.toId === u.id)).sort((a, b) => a.createdAt - b.createdAt);
+  return `
+    <div class="wa-shell">
+      <div class="wa-header">
+        <div class="row" style="gap:8px;min-width:0">
+          <button class="secondary small" onclick="backToWaList()">←</button>
+          <div class="wa-avatar" style="width:38px;height:38px;font-size:13px">${esc(initials(partner.name))}<span class="wa-online-dot"></span></div>
+          <div style="min-width:0"><div class="row" style="gap:5px"><b style="font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(partner.name)}</b>${roleBadgeHTML(partner)}</div><div style="font-size:10.5px;color:#A7F3D0">Online</div></div>
+        </div>
+        <div class="row" style="gap:5px">
+          <button type="button" class="secondary small" onclick="startWaCallModal('${esc(partner.name)}', false)" title="Panggilan Suara">📞</button>
+          <button type="button" class="secondary small" onclick="startWaCallModal('${esc(partner.name)}', true)" title="Video Call">📹</button>
+        </div>
+      </div>
+      <div class="wa-chat-canvas" id="waChatCanvas">
+        ${msgs.length ? msgs.map(m => {
+          const isMe = m.fromId === u.id; const senderName = isMe ? u.name : partner.name;
+          const quoteLabel = m.text || (m.photo ? '📷 Foto' : (m.audioLabel || 'Pesan'));
+          return `
+            <div class="wa-msg ${isMe ? 'me' : 'other'}">
+              ${renderMsgMediaAndQuote(m)}
+              <div class="wa-meta">
+                <span>${esc(m.time || m.date)}</span>
+                <span class="wa-msg-actions">
+                  <span onclick="setReplyTarget('${esc(senderName)}','${esc(quoteLabel)}')" title="Balas">↩</span>
+                  ${isMe ? `<span onclick="deleteChatMessage('dm','${m.id}')" title="Hapus">🗑️</span><span class="wa-ticks">✓✓</span>` : ''}
+                </span>
+              </div>
+            </div>`;
+        }).join('') : `<div class="empty">Mulai chat, kirim foto, VN, atau telepon <b>${esc(partner.name)}</b>!</div>`}
+      </div>
+      ${waComposerBarHTML(`Ketik pesan ke ${partner.name}...`, `sendDmMessage(event, '${partner.id}')`, 'dm')}
+    </div>`;
+}
+
+window.sendDmMessage = (e, partnerId, isVn = false) => {
+  if (e && e.preventDefault) e.preventDefault();
+  const text = ($('#waMsgInput')?.value || '').trim();
+  const photo = pendingChatPhoto || '';
+  const vnObj = isVn && window.__pendingVnData ? window.__pendingVnData : null;
+  if (!text && !photo && !vnObj) return;
+  pendingChatPhoto = ''; const replySnap = pendingReplyTo; pendingReplyTo = null; window.__pendingVnData = null;
+  db.dmMessages.push({ id: uid('DM'), fromId: current, toId: partnerId, text, photo, audioLabel: vnObj ? vnObj.label : '', audioUrl: vnObj ? vnObj.audioUrl : '', replyTo: replySnap, date: nowStr(), time: timeOnly(), read: false, createdAt: Date.now() });
+  notifyUser(partnerId, `💬 Pesan dari ${me().name}`, photo ? '📷 Foto' + (text ? ': ' + text.slice(0, 45) : '') : (vnObj ? vnObj.label : text.slice(0, 70)), 'info');
+  save(); render();
+};
+
+function renderGroupThread(groupId) {
+  const u = me(); const g = db.groups.find(x => x.id === groupId);
+  if (!g) { activeChat = null; return socialHubPage(); }
+  const msgs = db.groupMessages.filter(m => m.groupId === g.id).sort((a, b) => a.createdAt - b.createdAt);
+  return `
+    <div class="wa-shell">
+      <div class="wa-header">
+        <div class="row" style="gap:8px;min-width:0">
+          <button class="secondary small" onclick="backToWaList()">←</button>
+          <div class="wa-avatar group-av" style="width:38px;height:38px">👥</div>
+          <div style="min-width:0"><b style="font-size:13.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(g.name)}</b><div style="font-size:10.5px;color:#BAE6FD">${g.members.length} Anggota</div></div>
+        </div>
+        <div class="row" style="gap:5px">
+          <button type="button" class="secondary small" onclick="startWaCallModal('${esc(g.name)}', false)" title="Voice Call Grup">📞</button>
+          <button type="button" class="secondary small" onclick="openGroupInfoModal('${g.id}')">INFO</button>
+        </div>
+      </div>
+      <div class="wa-chat-canvas" id="waChatCanvas">
+        ${msgs.length ? msgs.map(m => {
+          const isMe = m.senderId === u.id; const sender = userBy(m.senderId); const senderName = sender?.name || 'User';
+          const quoteLabel = m.text || (m.photo ? '📷 Foto' : (m.audioLabel || 'Pesan'));
+          return `
+            <div class="wa-msg ${isMe ? 'me' : 'other'}">
+              ${!isMe ? `<div class="wa-sender"><span>${esc(senderName)}</span>${roleBadgeHTML(sender)}</div>` : ''}
+              ${renderMsgMediaAndQuote(m)}
+              <div class="wa-meta">
+                <span>${esc(m.time || m.date)}</span>
+                <span class="wa-msg-actions">
+                  <span onclick="setReplyTarget('${esc(senderName)}','${esc(quoteLabel)}')" title="Balas">↩</span>
+                  ${(isMe || isAnyStaff(u)) ? `<span onclick="deleteChatMessage('group','${m.id}')" title="Hapus">🗑️</span>` : ''}
+                  ${isMe ? `<span class="wa-ticks">✓✓</span>` : ''}
+                </span>
+              </div>
+            </div>`;
+        }).join('') : `<div class="empty">Belum ada pesan di grup ini.</div>`}
+      </div>
+      ${waComposerBarHTML(`Ketik pesan ke ${g.name}...`, `sendGroupMessage(event, '${g.id}')`, 'group')}
+    </div>`;
+}
+
+window.sendGroupMessage = (e, groupId, isVn = false) => {
+  if (e && e.preventDefault) e.preventDefault();
+  const text = ($('#waMsgInput')?.value || '').trim();
+  const photo = pendingChatPhoto || '';
+  const vnObj = isVn && window.__pendingVnData ? window.__pendingVnData : null;
+  if (!text && !photo && !vnObj) return;
+  pendingChatPhoto = ''; const replySnap = pendingReplyTo; pendingReplyTo = null; window.__pendingVnData = null;
+  db.groupMessages.push({ id: uid('GMSG'), groupId, senderId: current, text, photo, audioLabel: vnObj ? vnObj.label : '', audioUrl: vnObj ? vnObj.audioUrl : '', replyTo: replySnap, date: nowStr(), time: timeOnly(), createdAt: Date.now() });
+  save(); render();
+};
+
+window.openCreateGroupModal = () => {
+  const others = db.users.filter(x => x.id !== current);
+  showModal('👥 BUAT GRUP CHAT BARU', `
+    <form onsubmit="createNewGroup(event)">
+      <label style="margin-top:0">Nama Grup</label>
+      <input id="newGroupName" placeholder="Contoh: Tim Pejuang Receh Harian" required maxlength="45">
+      <label>Deskripsi Grup</label>
+      <input id="newGroupDesc" placeholder="Tujuan atau topik diskusi grup..." maxlength="100">
+      <label>Pilih Anggota</label>
+      <div style="max-height:190px;overflow-y:auto;border:1.5px solid var(--border-soft);border-radius:10px;padding:8px;background:var(--surface-2)">
+        ${others.length ? others.map(u => `
+          <label style="display:flex;align-items:center;gap:8px;margin:6px 0;text-transform:none;font-size:12.5px;cursor:pointer">
+            <input type="checkbox" name="grpMember" value="${u.id}" style="width:18px;height:18px" checked>
+            <span><b>${esc(u.name)}</b> (${esc(u.username)})</span>${roleBadgeHTML(u)}
+          </label>`).join('') : `<div class="muted">Belum ada member lain.</div>`}
+      </div>
+      <button class="wa full" style="margin-top:14px">BUAT GRUP SEKARANG ✓</button>
+    </form>`);
+};
+
+window.createNewGroup = e => {
+  e.preventDefault();
+  const name = $('#newGroupName').value.trim();
+  const desc = $('#newGroupDesc').value.trim() || 'Grup diskusi JEK FREELANCE';
+  const checked = Array.from(document.querySelectorAll('input[name="grpMember"]:checked')).map(el => el.value);
+  const members = Array.from(new Set([current, ...checked]));
+  const grpId = uid('GRP');
+  db.groups.unshift({ id: grpId, name, desc, isCommunity: false, createdBy: current, members, createdAt: nowStr() });
+  db.groupMessages.push({ id: uid('GMSG'), groupId: grpId, senderId: current, text: `Grup "${name}" dibuat dengan ${members.length} anggota.`, photo: '', audioLabel: '', replyTo: null, date: nowStr(), time: timeOnly(), createdAt: Date.now() });
+  save(); closeModal(); waTab = 'groups'; activeChat = { type: 'group', id: grpId }; render();
+  showToast('🎉 Grup Dibuat', `Grup "${name}" siap dipakai.`, 'ok');
+};
+
+window.openGroupInfoModal = groupId => {
+  const g = db.groups.find(x => x.id === groupId); if (!g) return;
+  const members = g.members.map(id => userBy(id)).filter(Boolean);
+  const nonMembers = db.users.filter(u => !g.members.includes(u.id));
+  showModal('INFO GRUP: ' + esc(g.name), `
+    <div class="notice">${esc(g.desc)}</div>
+    <b>Daftar Anggota (${members.length} Orang):</b>
+    <div style="max-height:200px;overflow-y:auto;margin-top:8px">
+      ${members.map(m => `
+        <div class="item-row row between" style="padding:8px 10px">
+          <div><b>${esc(m.name)}</b> <span class="muted">(${esc(m.username)})</span></div>
+          <div class="row" style="gap:5px">${roleBadgeHTML(m)}${m.id !== current ? `<button class="small blue" onclick="closeModal();openWaThread('dm','${m.id}')">CHAT</button>` : ''}</div>
+        </div>`).join('')}
+    </div>
+    ${!g.isCommunity && nonMembers.length ? `
+      <form onsubmit="addMemberToGroup(event, '${g.id}')" style="margin-top:12px">
+        <label>Tambah Anggota Baru ke Grup</label>
+        <div class="row">
+          <select id="addGrpUserSel" style="flex:1">${nonMembers.map(u => `<option value="${u.id}">${esc(u.name)} (${esc(u.username)})</option>`).join('')}</select>
+          <button class="wa small">➕ TAMBAH</button>
+        </div>
+      </form>` : ''}
+  `);
+};
+
+window.addMemberToGroup = (e, groupId) => {
+  e.preventDefault();
+  const g = db.groups.find(x => x.id === groupId); const uidAdd = $('#addGrpUserSel')?.value;
+  if (!g || !uidAdd || g.members.includes(uidAdd)) return;
+  g.members.push(uidAdd); const addedUser = userBy(uidAdd);
+  db.groupMessages.push({ id: uid('GMSG'), groupId: g.id, senderId: current, text: `${me().name} menambahkan ${addedUser?.name || 'member'} ke grup.`, photo: '', audioLabel: '', replyTo: null, date: nowStr(), time: timeOnly(), createdAt: Date.now() });
+  save(); openGroupInfoModal(groupId);
+};
+
+function renderChannelThread(channelId) {
+  const u = me(); const ch = db.channels.find(x => x.id === channelId) || db.channels[0];
+  if (!ch) { activeChat = null; return socialHubPage(); }
+  const posts = db.channelPosts.filter(p => p.channelId === ch.id).sort((a, b) => a.createdAt - b.createdAt);
+  const canPost = isAnyStaff(u);
+  return `
+    <div class="wa-shell">
+      <div class="wa-header">
+        <div class="row" style="gap:9px;min-width:0">
+          <button class="secondary small" onclick="backToWaList()">←</button>
+          <div class="wa-avatar chan-av" style="width:38px;height:38px">📡</div>
+          <div style="min-width:0"><b style="font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(ch.name)}</b><div style="font-size:10.5px;color:#A7F3D0">${ch.subscribers.length} Pengikut • Feed Aktivitas & Transaksi</div></div>
+        </div>
+      </div>
+      <div class="wa-chat-canvas" id="waChatCanvas">
+        ${posts.length ? posts.map(p => {
+          const catColor = p.category === 'JOB_DONE' ? 'ok' : p.category === 'DEPOSIT' ? 'info' : p.category === 'WITHDRAW' ? 'pending' : 'dark-tag';
+          return `
+            <div class="wa-msg system-event">
+              <div class="row between" style="margin-bottom:5px"><span class="tag ${catColor}">${esc(p.badgeText || 'LIVE UPDATE')}</span><span class="muted" style="font-size:10px">${esc(p.date)}</span></div>
+              <div style="font-size:13px;line-height:1.45">${esc(p.text)}</div>
+            </div>`;
+        }).join('') : `<div class="empty">Belum ada siaran di channel ini.</div>`}
+      </div>
+      ${canPost ? `
+        <div class="wa-composer-wrap">
+          <form class="wa-input-bar" onsubmit="sendChannelBroadcast(event, '${ch.id}')">
+            <input type="text" id="chanBroadcastInput" placeholder="Kirim siaran resmi ke semua pengikut channel..." required maxlength="500">
+            <button class="green small" style="padding:10px 12px;border-radius:999px">SIARKAN 📢</button>
+          </form>
+        </div>` : `
+        <div style="padding:10px 12px;background:var(--surface-2);border-top:1.5px solid var(--border-soft);text-align:center;font-size:11.5px;color:var(--ink-muted)">
+          📡 Feed otomatis saat ada member mengerjakan job, transfer ID rekening, deposit, atau penarikan saldo.
+        </div>`}
+    </div>`;
+}
+
+window.sendChannelBroadcast = (e, channelId) => {
+  e.preventDefault(); if (!isAnyStaff(me())) return;
+  const text = $('#chanBroadcastInput').value.trim(); if (!text) return;
+  db.channelPosts.push({ id: uid('CPOST'), channelId, authorId: current, category: 'INFO', badgeText: isRealAdmin(me()) ? '👑 INFO ADMIN' : '🎧 INFO CS', text, date: nowStr(), time: timeOnly(), createdAt: Date.now() });
+  save(); render();
+};
+window.openCreateChannelModal = () => showModal('📡 BUAT CHANNEL BARU', `
+  <form onsubmit="createNewChannel(event)">
+    <label style="margin-top:0">Nama Channel</label><input id="newChanName" placeholder="Contoh: Channel Info Promo & Event" required maxlength="45">
+    <label>Deskripsi Channel</label><input id="newChanDesc" placeholder="Deskripsi isi informasi channel..." maxlength="100">
+    <button class="green full" style="margin-top:14px">BUAT CHANNEL ✓</button>
+  </form>`);
+window.createNewChannel = e => {
+  e.preventDefault(); if (!isAnyStaff(me())) return;
+  const name = $('#newChanName').value.trim(); const desc = $('#newChanDesc').value.trim() || 'Channel informasi resmi JEK FREELANCE';
+  const chId = uid('CHN');
+  db.channels.push({ id: chId, name, desc, isOfficial: false, subscribers: db.users.map(u => u.id), createdAt: nowStr() });
+  db.channelPosts.push({ id: uid('CPOST'), channelId: chId, authorId: current, category: 'INFO', badgeText: '⚡ CHANNEL BARU', text: `Channel "${name}" resmi dibuka oleh ${me().name}.`, date: nowStr(), time: timeOnly(), createdAt: Date.now() });
+  save(); closeModal(); waTab = 'channels'; activeChat = { type: 'channel', id: chId }; render();
+};
+
+/* ==================== USER HOME & WALLET ==================== */
+function homePage() {
+  const u = me(); const maintLocked = isMaintBlockedFor(u);
+  const activeJobsCount = db.jobs.filter(j => j.status === 'ACTIVE' && j.ownerId !== u.id && j.remaining > 0).length;
+  const mySubsCount = db.submissions.filter(s => s.userId === u.id).length;
+  const myApprovedJobs = db.submissions.filter(s => s.userId === u.id && s.status === 'APPROVED').length;
+  const refCount = db.users.filter(x => x.referredBy === u.id).length;
+  const banners = db.banners && db.banners.length ? db.banners : DEFAULT_BANNERS;
+  if (bannerIdx >= banners.length) bannerIdx = 0;
+  const activeEvents = (db.events || []).filter(ev => ev.active);
+  const latestChannelPosts = db.channelPosts.slice(0, 2);
+
+  return `
+    ${maintLocked ? maintenanceGuardHTML('Kerjakan Job, Transfer, Deposit & Tarik Saldo') : ''}
+
+    <div class="banner-wrap">
+      ${banners.map((b, i) => `
+        <div class="banner-slide ${i === bannerIdx ? 'active' : ''}">
+          <img class="banner-img" src="${esc(b.photo || PHOTO_ASSETS.banner1)}" alt="${esc(b.title)}">
+          <div class="banner-overlay">
+            <div><span class="tag">${esc(b.tag || 'INFO')}</span></div>
+            <h2>${esc(b.title)}</h2>
+            <p>${esc(b.desc)}</p>
+          </div>
+        </div>`).join('')}
+      ${banners.length > 1 ? `
+        <button type="button" class="banner-nav-btn prev" onclick="stepBanner(-1)">‹</button>
+        <button type="button" class="banner-nav-btn next" onclick="stepBanner(1)">›</button>` : ''}
+      <div class="banner-dots">
+        <div>${banners.map((_, i) => `<button type="button" class="dot-btn ${i === bannerIdx ? 'active' : ''}" onclick="setBanner(${i})"></button>`).join('')}</div>
+        <span>SLIDE ${bannerIdx + 1}/${banners.length}</span>
+      </div>
+    </div>
+
+    ${db.announcements.length ? db.announcements.slice(0, 2).map(a => `
+      <div class="announce-box">
+        <div class="announce-title">📢 PENGUMUMAN: ${esc(a.title)}</div>
+        <div class="announce-body">${esc(a.body)}</div>
+        <div class="muted" style="font-size:10px;margin-top:5px">${esc(a.date)}</div>
+      </div>`).join('') : ''}
+
+    <div class="hero-atelier">
+      <div class="row" style="gap:11px;position:relative;z-index:1">
+        ${u.avatar ? `<img class="avatar-photo" src="${esc(u.avatar)}" alt="${esc(u.name)}">` : `<div class="avatar-photo">${esc(initials(u.name))}</div>`}
+        <div style="flex:1">
+          <div class="row between wrap-flex" style="gap:6px">
+            <span class="tag">💳 ID: ${esc(u.accountId)}</span>
+            <button type="button" class="small" style="padding:4px 8px" onclick="copyText('${esc(u.accountId)}','ID Rekening')">📋 SALIN ID</button>
+          </div>
+          <div style="font-size:11.5px;color:#CBD5E1;margin-top:5px">Komisi Referral: <b style="color:#34D399">${money(u.commissionEarned || 0)}</b></div>
+        </div>
+      </div>
+      <h1>${money(u.balance)}</h1>
+      <div class="row" style="margin-top:12px;position:relative;z-index:1">
+        <button class="green" style="flex:1" onclick="go('jobs')">🚀 KERJA</button>
+        <button class="blue" style="flex:1" ${maintLocked ? 'disabled' : ''} onclick="openTransferModal()">💸 TRANSFER</button>
+        <button class="secondary" style="flex:1" onclick="go('wallet')">💰 DOMPET</button>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:8px">
+      <button class="wa full" onclick="openCommunityGroupDirect()">👥 GRUP KOMUNITAS</button>
+      <button class="blue full" onclick="openLiveChannelDirect()">📡 CHANNEL LIVE</button>
+    </div>
+    <button class="purple full" style="margin-bottom:14px" onclick="openHelpBotDirect()">🤖 ASISTEN BANTUAN PINTAR</button>
+
+    ${activeEvents.length ? `
+      <div class="section-title"><span>🎁 EVENT HADIAH SALDO (${activeEvents.length})</span></div>
+      ${activeEvents.map(ev => {
+        const claimed = Array.isArray(ev.claimedBy) && ev.claimedBy.includes(u.id);
+        const eligible = myApprovedJobs >= (ev.targetJobs || 1);
+        return `
+          <div class="event-card">
+            <div class="row between"><b style="font-size:14px">🎁 ${esc(ev.title)}</b><span class="prize-pill">+${money(ev.reward)}</span></div>
+            <p style="margin:6px 0 10px;font-size:12.5px;color:var(--ink-muted)">${esc(ev.desc)}</p>
+            <div class="row between">
+              <span class="muted">Job ACC: <b>${myApprovedJobs}/${ev.targetJobs || 1}</b></span>
+              ${claimed ? `<button class="small" disabled>DIKLAIM ✓</button>` : `<button class="green small" ${(!eligible || maintLocked) ? 'disabled' : ''} onclick="claimEventReward('${ev.id}')">${eligible ? 'KLAIM SALDO' : 'BELUM CUKUP'}</button>`}
+            </div>
+          </div>`;
+      }).join('')}
+    ` : ''}
+
+    <div class="section-title"><span>🏆 TOP PERINGKAT</span></div>
+    <div class="tabs">
+      <button class="${lbTab==='balance'?'active':''}" onclick="setLbTab('balance')">TOP SALDO</button>
+      <button class="${lbTab==='jobs'?'active':''}" onclick="setLbTab('jobs')">TOP TUGAS</button>
+      <button class="${lbTab==='deposit'?'active':''}" onclick="setLbTab('deposit')">TOP DEPOSIT</button>
+    </div>
+    <div class="card" style="padding:12px">${renderLeaderboard()}</div>
+
+    <div class="grid-2">
+      <div class="stat"><span>Job Tersedia</span><b>${activeJobsCount} Job</b></div>
+      <div class="stat"><span>Tugas Dikirim</span><b>${mySubsCount} Kali</b></div>
+      <div class="stat"><span>Teman Referral</span><b>${refCount} Orang</b></div>
+      <div class="stat"><span>Kode Referral</span><b style="font-size:14.5px">${esc(u.referral)}</b></div>
+    </div>
+
+    <div class="section-title"><span>📡 LIVE CHANNEL</span><button class="secondary small" onclick="openLiveChannelDirect()">LIHAT SEMUA ↗</button></div>
+    ${latestChannelPosts.map(p => `
+      <div class="item-row">
+        <div class="row between"><span class="tag ${p.category==='JOB_DONE'?'ok':p.category==='DEPOSIT'?'info':p.category==='WITHDRAW'?'pending':'dark-tag'}">${esc(p.badgeText)}</span><span class="muted" style="font-size:10px">${esc(p.date)}</span></div>
+        <div style="font-size:12.5px;margin-top:5px">${esc(p.text)}</div>
+      </div>`).join('')}
+
+    <div class="section-title"><span>⚡ AKTIVITAS SAYA</span><button class="secondary small" onclick="go('wallet')">RIWAYAT</button></div>
+    ${activityFor(u.id)}
+  `;
+}
+
+window.setLbTab = t => { lbTab = t; render(); };
+
+function renderLeaderboard() {
+  const members = db.users.filter(x => !isAnyStaff(x));
+  if (!members.length) return `<div class="empty">Belum ada data peringkat member.</div>`;
+  let ranked = [];
+  if (lbTab === 'balance') ranked = [...members].sort((a, b) => (b.balance || 0) - (a.balance || 0)).slice(0, 5).map(x => ({ user: x, metric: money(x.balance || 0) }));
+  else if (lbTab === 'jobs') ranked = [...members].map(x => ({ user: x, count: db.submissions.filter(s => s.userId === x.id && s.status === 'APPROVED').length })).sort((a, b) => b.count - a.count).slice(0, 5).map(item => ({ user: item.user, metric: `${item.count} Tugas ACC` }));
+  else ranked = [...members].map(x => ({ user: x, totalDep: db.deposits.filter(d => d.userId === x.id && d.status === 'APPROVED').reduce((acc, d) => acc + Number(d.amount || 0), 0) })).sort((a, b) => b.totalDep - a.totalDep).slice(0, 5).map(item => ({ user: item.user, metric: money(item.totalDep) }));
+
+  return ranked.map((item, idx) => `
+    <div class="lb-row">
+      <div class="row" style="gap:9px;min-width:0">
+        <span class="rank-badge ${idx===0?'rank-1':idx===1?'rank-2':idx===2?'rank-3':''}">#${idx + 1}</span>
+        <div style="min-width:0"><b style="font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(item.user.name)}</b><span class="muted">${esc(item.user.username)} • ${esc(item.user.accountId || '')}</span></div>
+      </div>
+      <span class="tag ok" style="font-size:10.5px">${esc(item.metric)}</span>
+    </div>`).join('');
+}
+
+window.claimEventReward = eventId => {
+  if (isMaintBlockedFor(me())) return showBrutalAlert('MODE MAINTENANCE', db.maintenance.reason, 'no');
+  const ev = (db.events || []).find(x => x.id === eventId && x.active); const u = me();
+  if (!ev || !u) return;
+  if (!Array.isArray(ev.claimedBy)) ev.claimedBy = [];
+  if (ev.claimedBy.includes(u.id)) return showBrutalAlert('SUDAH DIKLAIM', 'Kamu sudah mengklaim hadiah event ini.', 'info');
+  const approvedCount = db.submissions.filter(s => s.userId === u.id && s.status === 'APPROVED').length;
+  if (approvedCount < (ev.targetJobs || 1)) return showBrutalAlert('TARGET BELUM TERCAPAI', `Butuh minimal <b>${ev.targetJobs || 1} job di-ACC</b> untuk mengklaim event ini.`, 'no');
+  ev.claimedBy.push(u.id); u.balance += Number(ev.reward || 0);
+  notifyUser(u.id, '🎁 Hadiah Event Cair!', `Bonus saldo ${money(ev.reward)} dari "${ev.title}" masuk ke dompetmu.`, 'ok');
+  publishChannelActivity('EVENT', '🎁 KLAIM EVENT', `${u.name} (${u.username}) mengklaim hadiah event "${ev.title}" sebesar ${money(ev.reward)}!`, u.id);
+  save(); render();
+  showBrutalAlert('🎉 HADIAH DIKLAIM', `Saldo sebesar <b>${money(ev.reward)}</b> ditambahkan ke dompetmu!`, 'ok');
+};
+
+window.setBanner = idx => { bannerIdx = idx; render(); };
+window.stepBanner = delta => { const banners = db.banners || DEFAULT_BANNERS; bannerIdx = (bannerIdx + delta + banners.length) % banners.length; render(); };
+
+function activityFor(uid) {
+  const list = [
+    ...db.submissions.filter(x => x.userId === uid).map(x => ({...x, kind: 'Job', label: x.jobTitle, val: '+' + money(x.rate)})),
+    ...db.deposits.filter(x => x.userId === uid).map(x => ({...x, kind: 'Deposit', label: 'Isi Saldo QRIS', val: '+' + money(x.amount)})),
+    ...db.withdrawals.filter(x => x.userId === uid).map(x => ({...x, kind: 'Withdraw', label: 'Tarik ke ' + x.bank.type, val: '-' + money(x.total)})),
+    ...db.transfers.filter(x => x.fromId === uid || x.toId === uid).map(x => ({ ...x, kind: 'Transfer ID', label: x.fromId === uid ? `Ke ${x.toAccountId}` : `Dari ${x.fromAccountId}`, val: x.fromId === uid ? '-' + money(x.total) : '+' + money(x.amount), status: 'APPROVED' }))
+  ].sort((a, b) => b.createdAt - a.createdAt).slice(0, 5);
+
+  return list.length ? list.map(x => `
+    <div class="item-row row between">
+      <div><div style="font-size:13px;font-weight:900">${esc(x.kind)} • ${esc(x.label)}</div><div class="muted">${esc(x.date)} • <b>${x.val}</b></div></div>
+      ${badge(x.status)}
+    </div>`).join('') : `<div class="card empty">Belum ada aktivitas. Mulai kerjakan job pertamamu!</div>`;
+}
+
+/* TRANSFER ID REKENING */
+window.openTransferModal = () => {
+  if (isMaintBlockedFor(me())) return showBrutalAlert('MODE MAINTENANCE', maintenanceGuardHTML('Transfer ID Rekening'), 'no');
+  const u = me();
+  showModal('💸 TRANSFER SALDO VIA ID REKENING', `
+    <div class="notice"><b>ID Rekening Kamu:</b> <span class="tag">${esc(u.accountId)}</span><br><b>Saldo Tersedia:</b> <b>${money(u.balance)}</b><br><b>Biaya Admin Transfer:</b> <b>${money(TF_FEE)}</b></div>
+    <form onsubmit="submitTransferByAccountId(event)">
+      <label>ID Rekening Tujuan</label>
+      <input id="tfTargetId" placeholder="Contoh: JEKID-XXXXXX" style="text-transform:uppercase" required oninput="previewTransferTarget()">
+      <div id="tfTargetInfo" class="muted" style="margin-top:5px">Masukkan ID Rekening tujuan untuk mengecek nama penerima.</div>
+      <label>Nominal Transfer (Min. Rp 1.000)</label>
+      <input id="tfAmount" type="number" min="1000" placeholder="5000" required oninput="previewTransferTarget()">
+      <div class="notice" id="tfCalcBox">Nominal diterima penerima: <b>Rp 0</b><br>Biaya admin: <b>${money(TF_FEE)}</b><br>Total saldo terpotong: <b>Rp 0</b></div>
+      <button class="green full">KIRIM SALDO OTOMATIS ✓</button>
+    </form>`);
+};
+
+window.previewTransferTarget = () => {
+  const idVal = ($('#tfTargetId')?.value || '').trim().toUpperCase();
+  const amt = Math.floor(Number($('#tfAmount')?.value || 0));
+  const infoEl = $('#tfTargetInfo'); const calcEl = $('#tfCalcBox');
+  if (infoEl) {
+    if (!idVal) infoEl.innerHTML = 'Masukkan ID Rekening tujuan untuk mengecek nama penerima.';
+    else {
+      const target = userByAccountId(idVal);
+      if (!target) infoEl.innerHTML = `<span style="color:#F43F5E">✕ ID Rekening <b>${esc(idVal)}</b> tidak ditemukan.</span>`;
+      else if (target.id === current) infoEl.innerHTML = `<span style="color:#F43F5E">✕ Tidak bisa transfer ke ID Rekening sendiri.</span>`;
+      else infoEl.innerHTML = `<span style="color:#10B981">✓ Penerima: <b>${esc(target.name)}</b> (${esc(target.username)})</span>`;
+    }
+  }
+  if (calcEl) {
+    const cleanAmt = amt >= 1000 ? amt : 0;
+    const totalCut = cleanAmt > 0 ? cleanAmt + TF_FEE : 0;
+    calcEl.innerHTML = `Nominal diterima penerima: <b>${money(cleanAmt)}</b><br>Biaya admin: <b>${money(TF_FEE)}</b><br>Total saldo terpotong: <b>${money(totalCut)}</b>`;
+  }
+};
+
+window.submitTransferByAccountId = e => {
+  e.preventDefault(); if (isBusy) return;
+  if (isMaintBlockedFor(me())) return showBrutalAlert('MODE MAINTENANCE', db.maintenance.reason, 'no');
+  const sender = me(); const targetIdStr = $('#tfTargetId').value.trim().toUpperCase();
+  const amount = Math.floor(Number($('#tfAmount').value)); const total = amount + TF_FEE;
+  if (amount < 1000 || !Number.isSafeInteger(amount)) return showBrutalAlert('NOMINAL SALAH', 'Minimal transfer adalah Rp 1.000.', 'no');
+  const receiver = userByAccountId(targetIdStr);
+  if (!receiver) return showBrutalAlert('ID TIDAK DITEMUKAN', `ID Rekening <b>${esc(targetIdStr)}</b> tidak terdaftar.`, 'no');
+  if (receiver.id === sender.id) return showBrutalAlert('TIDAK VALID', 'Tidak dapat mengirim saldo ke ID Rekening sendiri.', 'no');
+  if (sender.balance < total) return showBrutalAlert('SALDO KURANG', `Saldo kamu <b>${money(sender.balance)}</b>, butuh <b>${money(total)}</b> (termasuk admin ${money(TF_FEE)}).`, 'no');
+
+  isBusy = true; sender.balance -= total; receiver.balance += amount;
+  const tfRecord = { id: uid('TRF'), receipt: uid('RCPT'), fromId: sender.id, fromName: sender.name, fromAccountId: sender.accountId, toId: receiver.id, toName: receiver.name, toAccountId: receiver.accountId, amount, fee: TF_FEE, total, status: 'APPROVED', date: nowStr(), createdAt: Date.now() };
+  db.transfers.unshift(tfRecord);
+  notifyUser(receiver.id, '💸 Saldo Masuk!', `Kamu menerima transfer ${money(amount)} dari ${sender.name} (${sender.accountId}).`, 'ok');
+  publishChannelActivity('TRANSFER', '💸 TRANSFER ID REKENING', `${sender.name} (${sender.accountId}) mengirim ${money(amount)} ke ${receiver.name} (${receiver.accountId})!`, sender.id);
+  save(); isBusy = false; closeModal(); render(); openReceipt(tfRecord.id, 'transfer');
+};
+
+/* JOBS & POST JOB */
+function jobsPage() {
+  const u = me(); const maintLocked = isMaintBlockedFor(u);
+  const available = db.jobs.filter(j => j.status === 'ACTIVE' && j.ownerId !== u.id && j.remaining > 0);
+  const mySubs = db.submissions.filter(s => s.userId === u.id).sort((a, b) => b.createdAt - a.createdAt);
+  const myPosts = db.jobs.filter(j => j.ownerId === u.id);
+
+  return `
+    ${maintLocked ? maintenanceGuardHTML('Mengerjakan Job') : ''}
+    <div class="section-title"><span>💼 PUSAT PEKERJAAN</span></div>
+    <div class="tabs">
+      <button class="${jobTab==='available'?'active':''}" onclick="setJobTab('available')">TERSEDIA (${available.length})</button>
+      <button class="${jobTab==='history'?'active':''}" onclick="setJobTab('history')">RIWAYAT (${mySubs.length})</button>
+      <button class="${jobTab==='myposts'?'active':''}" onclick="setJobTab('myposts')">JOB SAYA (${myPosts.length})</button>
+    </div>
+
+    ${jobTab === 'available' ? (
+      available.length ? available.map(j => {
+        const already = db.submissions.find(s => s.jobId === j.id && s.userId === u.id && s.status !== 'REJECTED');
+        return `
+          <div class="job-card">
+            <img class="thumb-photo" src="${esc(j.photo || PHOTO_ASSETS.jobPreview)}" alt="${esc(j.title)}">
+            <div class="row between"><span class="tag ok">KUOTA: ${j.remaining}/${j.quota}</span><span class="muted">Oleh: ${esc(userBy(j.ownerId)?.username || 'Member')}</span></div>
+            <h3>${esc(j.title)}</h3>
+            <p class="job-desc">${esc(j.description)}</p>
+            <div class="row between" style="margin-top:12px;padding-top:10px;border-top:1.5px dashed var(--border-soft)">
+              <div><span class="muted" style="display:block;font-size:10px">UPAH PER TUGAS</span><span class="price">${money(j.rate)}</span></div>
+              <div class="row" style="gap:6px">
+                <a href="${esc(j.link)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><button type="button" class="secondary small">LINK ↗</button></a>
+                ${already ? `<button class="small" disabled>${already.status === 'APPROVED' ? 'SELESAI ✓' : 'MENUNGGU ACC'}</button>` : `<button class="green small" ${maintLocked ? 'disabled' : ''} onclick="openApplyModal('${j.id}')">${maintLocked ? 'MAINTENANCE' : 'KERJAKAN'}</button>`}
+              </div>
+            </div>
+          </div>`;
+      }).join('') : `<div class="card empty">Belum ada job aktif tersedia saat ini.</div>`
+    ) : ''}
+
+    ${jobTab === 'history' ? (
+      mySubs.length ? mySubs.map(s => `
+        <div class="item-row">
+          <div class="row between"><b style="font-size:13.5px">${esc(s.jobTitle)}</b>${badge(s.status)}</div>
+          <div class="muted" style="margin-top:4px">Upah: <b>${money(s.rate)}</b> • ${esc(s.date)}</div>
+          ${s.note ? `<div class="muted" style="margin-top:4px">Catatan: ${esc(s.note)}</div>` : ''}
+          ${s.status === 'APPROVED' ? `<button class="small" style="margin-top:8px" onclick="openReceipt('${s.id}','job')">🧾 STRUK UPAH</button>` : ''}
+        </div>`).join('') : `<div class="card empty">Kamu belum mengirim bukti pengerjaan job.</div>`
+    ) : ''}
+
+    ${jobTab === 'myposts' ? (
+      myPosts.length ? myPosts.map(j => `
+        <div class="item-row">
+          <div class="row between"><b>${esc(j.title)}</b><span class="tag ${j.status==='ACTIVE'?'ok':j.status==='CANCELLED'?'no':'pending'}">${j.status}</span></div>
+          <div class="muted" style="margin-top:4px">Tarif: ${money(j.rate)} • Sisa Kuota: <b>${j.remaining}/${j.quota}</b></div>
+          ${j.status === 'ACTIVE' && j.remaining > 0 ? `<button class="danger small" style="margin-top:8px" ${maintLocked ? 'disabled' : ''} onclick="cancelMyJob('${j.id}')">BATALKAN SISA KUOTA & REFUND</button>` : ''}
+        </div>`).join('') : `<div class="card empty">Belum ada job yang kamu terbitkan.</div>`
+    ) : ''}
+  `;
+}
+
+window.setJobTab = t => { jobTab = t; render(); };
+
+window.openApplyModal = jobId => {
+  if (isMaintBlockedFor(me())) return showBrutalAlert('MODE MAINTENANCE', maintenanceGuardHTML('Mengerjakan Job'), 'no');
+  const j = db.jobs.find(x => x.id === jobId);
+  if (!j || j.status !== 'ACTIVE' || j.remaining < 1) return showBrutalAlert('KUOTA HABIS', 'Maaf, kuota job ini baru saja habis.', 'no');
+  if (db.submissions.some(s => s.jobId === jobId && s.userId === current && s.status !== 'REJECTED')) return showBrutalAlert('SUDAH DIKERJAKAN', 'Kamu sudah mengirimkan bukti untuk job ini.', 'info');
+
+  showModal('📷 KIRIM BUKTI PENGERJAAN', `
+    <div class="notice"><b>Tugas:</b> ${esc(j.title)}<br><b>Upah:</b> ${money(j.rate)}<br>1. Buka link tugas dan selesaikan instruksi.<br>2. Upload screenshot bukti pengerjaan di bawah ini.</div>
+    <a href="${esc(j.link)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:block;margin-bottom:10px"><button type="button" class="blue full">🔗 BUKA LINK TUGAS SEKARANG ↗</button></a>
+    <form onsubmit="submitJobProof(event, '${jobId}')">
+      <label>Screenshot Bukti Pengerjaan (Wajib)</label>
+      <input id="jobProofFile" type="file" accept="image/*" required onchange="previewFile(this, 'jobProofPreview')">
+      <img id="jobProofPreview" class="preview hidden" alt="Preview Bukti">
+      <label>Catatan / Username Bukti (Opsional)</label>
+      <textarea id="jobProofNote" placeholder="Contoh: Sudah selesai pakai akun @nama..."></textarea>
+      <button id="btnSubmitJob" class="green full" style="margin-top:14px">KIRIM BUKTI KE ADMIN ✓</button>
+    </form>`);
+};
+
+window.submitJobProof = (e, jobId) => {
+  e.preventDefault(); if (isBusy) return;
+  if (isMaintBlockedFor(me())) return showBrutalAlert('MODE MAINTENANCE', db.maintenance.reason, 'no');
+  const f = $('#jobProofFile').files[0]; const j = db.jobs.find(x => x.id === jobId);
+  if (!f || !j || j.status !== 'ACTIVE' || j.remaining < 1) return;
+  isBusy = true; const btn = $('#btnSubmitJob'); if (btn) { btn.disabled = true; btn.textContent = 'MEMPROSES FOTO...'; }
+
+  compressImage(f, compressedData => {
+    j.remaining = Math.max(0, j.remaining - 1);
+    if (j.remaining === 0) j.status = 'FULL';
+    db.submissions.unshift({ id: uid('SUB'), jobId: j.id, userId: current, ownerId: j.ownerId, jobTitle: j.title, rate: j.rate, proof: compressedData, note: $('#jobProofNote').value.trim(), status: 'PENDING', date: nowStr(), createdAt: Date.now() });
+    publishChannelActivity('JOB_DONE', '✅ TUGAS DIKERJAKAN', `${me().name} (${me().username}) baru saja menyelesaikan job "${j.title}" senilai ${money(j.rate)} dan menunggu ACC.`, current);
+    if (save()) { isBusy = false; closeModal(); jobTab = 'history'; render(); showBrutalAlert('BUKTI TERKIRIM ✓', 'Bukti berhasil dikirim & diposting di <b>Channel Live</b>!', 'ok'); }
+    else { isBusy = false; if (btn) { btn.disabled = false; btn.textContent = 'KIRIM BUKTI KE ADMIN ✓'; } }
+  });
+};
+
+function postPage() {
+  if (isMaintBlockedFor(me())) return `<div class="section-title"><span>➕ BUAT JOB BARU</span></div>` + maintenanceGuardHTML('Tambah / Buat Job Baru');
+  return `
+    <div class="section-title"><span>➕ BUAT JOB BARU</span></div>
+    <div class="notice">Biaya pembuatan job (<b>Upah × Kuota</b>) langsung dipotong dari saldo dompetmu sebagai dana jaminan pekerja.</div>
+    <div class="card">
+      <form onsubmit="createJob(event)">
+        <label>Judul Pekerjaan</label><input id="jobTitle" maxlength="70" placeholder="Contoh: Follow & Like Postingan Instagram" required>
+        <label>Instruksi Lengkap</label><textarea id="jobDesc" placeholder="Tuliskan langkah pengerjaan dan syarat screenshot..." required></textarea>
+        <label>Link Tugas (Wajib https://)</label><input id="jobLink" type="url" placeholder="https://..." required>
+        <div class="grid-2" style="margin-top:6px;margin-bottom:0">
+          <div><label>Upah / Orang (Rp)</label><input id="jobRate" type="number" min="100" step="100" placeholder="500" required oninput="calcJobTotal()"></div>
+          <div><label>Jumlah Kuota</label><input id="jobQuota" type="number" min="1" max="1000" placeholder="10" required oninput="calcJobTotal()"></div>
+        </div>
+        <div class="hero-atelier" style="margin-top:14px;padding:14px">
+          <span style="font-size:11px;color:#CBD5E1">TOTAL DANA DICADANGKAN</span>
+          <h2 id="jobTotalDisplay">Rp 0</h2>
+          <div style="font-size:12px;color:#E2E8F0">Saldo kamu: <b>${money(me().balance)}</b></div>
+        </div>
+        <button class="green full">TERBITKAN JOB SEKARANG 🚀</button>
+      </form>
+    </div>`;
+}
+
+window.calcJobTotal = () => { const r = Number($('#jobRate')?.value || 0); const q = Number($('#jobQuota')?.value || 0); const el = $('#jobTotalDisplay'); if (el) el.textContent = money(r * q); };
+
+window.createJob = e => {
+  e.preventDefault(); if (isBusy) return;
+  if (isMaintBlockedFor(me())) return showBrutalAlert('MODE MAINTENANCE', db.maintenance.reason, 'no');
+  const title = $('#jobTitle').value.trim(); const description = $('#jobDesc').value.trim(); const link = $('#jobLink').value.trim();
+  const rate = Math.floor(Number($('#jobRate').value)); const quota = Math.floor(Number($('#jobQuota').value)); const total = rate * quota;
+  if (!/^https?:\/\//i.test(link)) return showBrutalAlert('LINK SALAH', 'Link tugas wajib diawali http:// atau https://', 'no');
+  if (rate < 100 || quota < 1 || !Number.isSafeInteger(total)) return showBrutalAlert('NOMINAL SALAH', 'Minimal upah Rp 100 dan kuota minimal 1.', 'no');
+  if (me().balance < total) return showModal('SALDO TIDAK MENCUKUPI', `<p>Total biaya job adalah <b>${money(total)}</b>, sedangkan saldo kamu <b>${money(me().balance)}</b>.</p><button class="green full" onclick="closeModal();go('wallet')">ISI SALDO SEKARANG →</button>`);
+
+  isBusy = true; me().balance -= total;
+  db.jobs.unshift({ id: uid('JOB'), ownerId: current, title, description, link, photo: PHOTO_ASSETS.jobPreview, rate, quota, remaining: quota, status: 'ACTIVE', reserved: total, created: nowStr() });
+  publishChannelActivity('NEW_JOB', '🆕 JOB BARU TERSEDIA', `${me().name} (${me().username}) menerbitkan job "${title}" • Upah ${money(rate)} (${quota} kuota)!`, current);
+  save(); isBusy = false; page = 'jobs'; jobTab = 'myposts'; render();
+  showBrutalAlert('JOB DITERBITKAN 🚀', `Job berhasil diterbitkan & diumumkan ke <b>Channel Live</b>!`, 'ok');
+};
+
+window.cancelMyJob = jobId => {
+  if (isMaintBlockedFor(me())) return showBrutalAlert('MODE MAINTENANCE', db.maintenance.reason, 'no');
+  const j = db.jobs.find(x => x.id === jobId && x.ownerId === current);
+  if (!j || j.status !== 'ACTIVE' || j.remaining < 1) return;
+  const refund = j.remaining * j.rate;
+  showModal('KONFIRMASI PEMBATALAN JOB', `<p>Batalkan sisa <b>${j.remaining} kuota</b> dari job <b>${esc(j.title)}</b>?</p><div class="notice">Dana sisa sebesar <b>${money(refund)}</b> akan dikembalikan ke saldo dompetmu.</div><div class="row"><button class="danger" style="flex:1" onclick="confirmCancelMyJob('${j.id}')">YA, BATALKAN</button><button class="secondary" style="flex:1" onclick="closeModal()">TIDAK</button></div>`);
+};
+
+window.confirmCancelMyJob = jobId => {
+  if (isMaintBlockedFor(me())) return closeModal();
+  const j = db.jobs.find(x => x.id === jobId && x.ownerId === current);
+  if (!j || j.status !== 'ACTIVE') return closeModal();
+  const refund = j.remaining * j.rate; me().balance += refund; j.remaining = 0; j.status = 'CANCELLED';
+  save(); closeModal(); render(); showToast('Job Dibatalkan', `Dana sisa ${money(refund)} dikembalikan ke saldo.`, 'info');
+};
+
+function walletPage() {
+  const u = me(); const maintLocked = isMaintBlockedFor(u);
+  const txs = [
+    ...db.deposits.filter(x => x.userId === current).map(x => ({...x, kind: 'Deposit'})),
+    ...db.withdrawals.filter(x => x.userId === current).map(x => ({...x, kind: 'Penarikan'})),
+    ...db.transfers.filter(x => x.fromId === current || x.toId === current).map(x => ({ ...x, kind: x.fromId === current ? 'Transfer Keluar' : 'Transfer Masuk', status: 'APPROVED' }))
+  ].sort((a, b) => b.createdAt - a.createdAt);
+
+  return `
+    ${maintLocked ? maintenanceGuardHTML('Deposit, Transfer & Tarik Saldo') : ''}
+    <div class="section-title"><span>💰 DOMPET & SALDO</span></div>
+    <div class="hero-atelier">
+      <div class="row between wrap-flex" style="position:relative;z-index:1;gap:6px"><span style="font-size:11px;color:#CBD5E1">SALDO TERSEDIA</span><span class="tag">💳 ID: ${esc(u.accountId)}</span></div>
+      <h1>${money(u.balance)}</h1>
+      <div class="row" style="margin-top:12px;position:relative;z-index:1">
+        <button class="green" style="flex:1" ${maintLocked ? 'disabled' : ''} onclick="document.getElementById('depBox').scrollIntoView({behavior:'smooth'})">+ DEPOSIT</button>
+        <button class="purple" style="flex:1" ${maintLocked ? 'disabled' : ''} onclick="openTransferModal()">💸 TRANSFER ID</button>
+        <button class="blue" style="flex:1" ${maintLocked ? 'disabled' : ''} onclick="openWithdrawModal()">↑ TARIK</button>
+      </div>
+    </div>
+
+    <div class="card" id="depBox">
+      <div class="section-title" style="margin-top:0"><span>💳 DEPOSIT VIA QRIS</span></div>
+      ${db.settings.qris ? `<div style="text-align:center"><img class="preview" style="margin:0 auto 10px" src="${db.settings.qris}" alt="QRIS"></div>` : `<div class="notice">QRIS belum diunggah oleh admin. Hubungi Admin atau Asisten Bantuan.</div>`}
+      <form onsubmit="submitDeposit(event)">
+        <label>Nominal Deposit (Minimal Rp 1.000)</label><input id="depAmount" type="number" min="1000" placeholder="Contoh: 25000" ${maintLocked ? 'disabled' : ''} required>
+        <label>Screenshot Bukti Transfer (Wajib)</label><input id="depFile" type="file" accept="image/*" ${maintLocked ? 'disabled' : ''} required onchange="previewFile(this, 'depPreview')">
+        <img id="depPreview" class="preview hidden" alt="Preview Bukti Deposit">
+        <button id="btnSubmitDep" class="green full" style="margin-top:14px" ${(!db.settings.qris || maintLocked) ? 'disabled' : ''}>${maintLocked ? 'DIKUNCI (MAINTENANCE)' : 'KIRIM BUKTI DEPOSIT ✓'}</button>
+      </form>
+    </div>
+
+    <div class="section-title"><span>🏦 REKENING / E-WALLET SAYA</span><button class="small" onclick="openBankModal()">+ TAMBAH</button></div>
+    ${u.banks.length ? u.banks.map((b, i) => `
+      <div class="item-row row between"><div><b>${esc(b.type)} • ${esc(b.name)}</b><div class="muted">${esc(b.number)}</div></div><button class="danger small" onclick="deleteBank(${i})">Hapus</button></div>`).join('') : `<div class="card empty">Belum ada rekening tersimpan.</div>`}
+
+    <div class="section-title"><span>🧾 RIWAYAT TRANSAKSI</span></div>
+    ${txs.length ? txs.map(x => {
+      const rKind = x.kind === 'Deposit' ? 'deposit' : x.kind === 'Penarikan' ? 'withdraw' : 'transfer';
+      return `<div class="item-row"><div class="row between"><b>${esc(x.kind)} ${money(x.amount)}</b>${badge(x.status)}</div><div class="muted" style="margin-top:4px">${esc(x.date)}</div>${x.status === 'APPROVED' ? `<button class="small" style="margin-top:8px" onclick="openReceipt('${x.id}','${rKind}')">🧾 STRUK DIGITAL</button>` : ''}</div>`;
+    }).join('') : `<div class="card empty">Belum ada riwayat transaksi.</div>`}
+  `;
+}
+
+window.submitDeposit = e => {
+  e.preventDefault(); if (isBusy) return;
+  if (isMaintBlockedFor(me())) return showBrutalAlert('MODE MAINTENANCE', db.maintenance.reason, 'no');
+  const amount = Math.floor(Number($('#depAmount').value)); const f = $('#depFile').files[0];
+  if (amount < 1000 || !Number.isSafeInteger(amount)) return showBrutalAlert('NOMINAL SALAH', 'Minimal deposit adalah Rp 1.000.', 'no');
+  if (!f) return;
+  isBusy = true; const btn = $('#btnSubmitDep'); if (btn) { btn.disabled = true; btn.textContent = 'MENGIRIM BUKTI...'; }
+
+  compressImage(f, dataUrl => {
+    db.deposits.unshift({ id: uid('DEP'), userId: current, amount, proof: dataUrl, status: 'PENDING', date: nowStr(), createdAt: Date.now() });
+    publishChannelActivity('DEPOSIT', '💳 PENGAJUAN DEPOSIT', `${me().name} (${me().username}) mengajukan deposit saldo sebesar ${money(amount)} via QRIS.`, current);
+    save(); isBusy = false; render();
+    showBrutalAlert('DEPOSIT DIAJUKAN ✓', `Pengajuan deposit <b>${money(amount)}</b> berhasil dikirim!`, 'ok');
+  });
+};
+
+window.openBankModal = () => showModal('TAMBAH REKENING / E-WALLET', `
+  <form onsubmit="saveBank(event)">
+    <label>Pilih Bank / E-Wallet</label>
+    <select id="bankType"><option>DANA</option><option>OVO</option><option>GoPay</option><option>ShopeePay</option><option>BCA</option><option>BRI</option><option>BNI</option><option>Mandiri</option><option>SeaBank</option></select>
+    <label>Nama Pemilik Akun</label><input id="bankName" placeholder="Nama lengkap pemilik" required>
+    <label>Nomor DANA / Rekening (Unik)</label><input id="bankNumber" placeholder="0812xxxx / 123456xxxx" required>
+    <button class="green full" style="margin-top:14px">SIMPAN REKENING</button>
+  </form>`);
+
+window.saveBank = e => {
+  e.preventDefault();
+  const type = $('#bankType').value; const name = $('#bankName').value.trim(); const numClean = normalizePhone($('#bankNumber').value);
+  if (numClean.length < 8) return showBrutalAlert('NOMOR SALAH', 'Masukkan nomor rekening atau e-wallet yang valid.', 'no');
+  const isDuplicate = db.users.some(u => (u.id !== current && normalizePhone(u.phone) === numClean) || (u.banks && u.banks.some(b => normalizePhone(b.number) === numClean)));
+  if (isDuplicate) return showBrutalAlert('NOMOR SUDAH DIGUNAKAN', `Nomor <b>${esc(numClean)}</b> sudah terdaftar di sistem.`, 'no');
+  me().banks.push({ type, name, number: numClean });
+  save(); closeModal(); render(); showToast('Rekening Disimpan', `${type} (${numClean}) berhasil ditambahkan.`, 'ok');
+};
+
+window.deleteBank = i => { me().banks.splice(i, 1); save(); render(); showToast('Rekening Dihapus', 'Rekening berhasil dihapus.', 'info'); };
+
+window.openWithdrawModal = () => {
+  if (isMaintBlockedFor(me())) return showBrutalAlert('MODE MAINTENANCE', maintenanceGuardHTML('Tarik Saldo'), 'no');
+  if (!me().banks.length) return showBrutalAlert('REKENING KOSONG', 'Tambahkan rekening / e-wallet tujuan penarikan terlebih dahulu.', 'info');
+  showModal('TARIK SALDO (WITHDRAW)', `
+    <form onsubmit="submitWithdraw(event)">
+      <label>Tujuan Pencairan</label>
+      <select id="wdBank">${me().banks.map((b, i) => `<option value="${i}">${esc(b.type)} • ${esc(b.name)} (${esc(b.number)})</option>`).join('')}</select>
+      <label>Nominal Penarikan (Min. Rp 1.000)</label><input id="wdAmount" type="number" min="1000" placeholder="10000" required oninput="updateWdPreview()">
+      <div class="notice" id="wdPreview">Biaya admin: <b>${money(FEE)}</b><br>Total saldo terpotong: <b>Rp 0</b><br>Dana bersih diterima: <b>Rp 0</b></div>
+      <button class="blue full">AJUKAN PENARIKAN SEKARANG</button>
+    </form>`);
+};
+
+window.updateWdPreview = () => {
+  const a = Math.floor(Number($('#wdAmount')?.value || 0)); const el = $('#wdPreview');
+  if (el) el.innerHTML = `Biaya admin: <b>${money(FEE)}</b><br>Total saldo terpotong: <b>${money(a > 0 ? a + FEE : 0)}</b><br>Dana bersih diterima: <b>${money(a > 0 ? a : 0)}</b>`;
+};
+
+window.submitWithdraw = e => {
+  e.preventDefault(); if (isBusy) return;
+  if (isMaintBlockedFor(me())) return showBrutalAlert('MODE MAINTENANCE', db.maintenance.reason, 'no');
+  const amount = Math.floor(Number($('#wdAmount').value)); const bank = me().banks[Number($('#wdBank').value)]; const total = amount + FEE;
+  if (amount < 1000 || !Number.isSafeInteger(amount)) return showBrutalAlert('NOMINAL SALAH', 'Minimal penarikan Rp 1.000.', 'no');
+  if (me().balance < total) return showBrutalAlert('SALDO KURANG', `Saldo tidak cukup. Dibutuhkan <b>${money(total)}</b>.`, 'no');
+
+  me().balance -= total;
+  db.withdrawals.unshift({ id: uid('WD'), userId: current, amount, fee: FEE, total, bank: {...bank}, status: 'PENDING', date: nowStr(), createdAt: Date.now() });
+  publishChannelActivity('WITHDRAW', '💸 PENARIKAN SALDO', `${me().name} (${me().username}) mengajukan penarikan saldo sebesar ${money(amount)} ke ${bank.type}.`, current);
+  save(); closeModal(); render();
+  showBrutalAlert('PENARIKAN DIAJUKAN ✓', `Permintaan tarik saldo <b>${money(amount)}</b> ke <b>${esc(bank.type)}</b> sedang diproses.`, 'ok');
+};
+
+/* ==================== ACCOUNT SETTINGS & PROFILE ==================== */
+function profilePage() {
+  const u = me();
+  const refs = db.users.filter(x => x.referredBy === u.id);
+  const baseUrl = window.location.origin + window.location.pathname;
+  const refLink = `${baseUrl}?ref=${encodeURIComponent(u.referral)}`;
+  const extraProfiles = u.profilesExtra || [];
+  const isDark = db.settings?.theme === 'dark';
+
+  return `
+    <div class="section-title"><span>⚙️ PENGATURAN AKUN & TAMPILAN</span></div>
+
+    <div class="card">
+      <div class="row between">
+        <div><b>${isDark ? '🌙 Mode Gelap (Dark)' : '☀️ Mode Terang (Light)'}</b><div class="muted">Ganti tema dasbor sesuai kenyamananmu</div></div>
+        <button type="button" class="dark small" onclick="toggleThemeMode()">${isDark ? '☀️ TERANG' : '🌙 GELAP'}</button>
+      </div>
+      <div class="notice" style="margin-top:12px;margin-bottom:0">
+        <b>ID Rekening Eksklusif Kamu:</b> <span class="tag">${esc(u.accountId)}</span>
+        <button type="button" class="small" style="margin-left:6px;padding:3px 8px" onclick="copyText('${esc(u.accountId)}','ID Rekening')">SALIN</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="gap:12px;margin-bottom:10px">
+        ${u.avatar ? `<img class="avatar-photo" src="${esc(u.avatar)}" alt="${esc(u.name)}">` : `<div class="avatar-photo">${esc(initials(u.name))}</div>`}
+        <div><b style="font-size:15px">${esc(u.name)}</b><div class="muted">${esc(u.username)} • ${esc(u.email)}</div><div class="muted">Komisi Referral: <b>${money(u.commissionEarned || 0)}</b></div></div>
+      </div>
+
+      <form onsubmit="saveProfile(event)">
+        <label>Foto Profil (Opsional)</label>
+        <input id="profAvatarFile" type="file" accept="image/*" onchange="previewFile(this, 'profAvatarPreview')">
+        <img id="profAvatarPreview" class="preview ${u.avatar ? '' : 'hidden'}" src="${esc(u.avatar || '')}" alt="Preview Profil">
+        ${u.avatar ? `<button type="button" class="danger small" onclick="removeProfileAvatar()">HAPUS FOTO PROFIL</button>` : ''}
+        <label>Nama Lengkap</label><input id="profName" value="${esc(u.name)}" required>
+        <label>Bio Singkat</label><textarea id="profBio" placeholder="Tulis bio singkat...">${esc(u.bio || '')}</textarea>
+        <button class="green full" style="margin-top:12px">SIMPAN PENGATURAN PROFIL ✓</button>
+      </form>
+    </div>
+
+    <div class="section-title"><span>✨ PROFIL / IDENTITAS TAMBAHAN (${extraProfiles.length})</span></div>
+    <div class="card">
+      <form onsubmit="addExtraProfile(event)">
+        <label style="margin-top:0">Label Profil</label><input id="epLabel" placeholder="Contoh: Profil Pekerja Harian" required>
+        <label>Nama Tampilan</label><input id="epHandle" placeholder="Contoh: Satria Pro" required>
+        <label>Catatan / Keahlian</label><input id="epNote" placeholder="Contoh: Review sosmed, follow, tugas cepat...">
+        <button class="blue full" style="margin-top:10px">+ TAMBAH PROFIL BARU</button>
+      </form>
+      <div style="margin-top:12px">
+        ${extraProfiles.length ? extraProfiles.map((ep, idx) => `
+          <div class="item-row row between">
+            <div><b>${esc(ep.label)}</b> • <span class="tag info">${esc(ep.handle)}</span><div class="muted">${esc(ep.note || '-')}</div></div>
+            <div class="row" style="gap:5px"><button class="small" onclick="activateExtraProfile(${idx})">PAKAI</button><button class="danger small" onclick="deleteExtraProfile(${idx})">✕</button></div>
+          </div>`).join('') : `<div class="muted">Belum ada profil tambahan.</div>`}
+      </div>
+    </div>
+
+    <div class="card">
+      <b>🔗 PROGRAM REFERRAL (${money(REF_BONUS)}/UNDANGAN + KOMISI 5%)</b>
+      <div class="hero-atelier" style="margin:10px 0;padding:14px">
+        <span style="font-size:11px;color:#CBD5E1">KODE REFERRAL KAMU</span>
+        <h2>${esc(u.referral)}</h2>
+        <div style="font-size:11.5px;color:#E2E8F0;position:relative;z-index:1">Bonus daftar: <b>${money(REF_BONUS)}</b>/teman • Komisi job ACC: <b>5%</b></div>
+        <div class="row" style="margin-top:8px;position:relative;z-index:1">
+          <button class="small" style="flex:1" onclick="copyText('${esc(u.referral)}','Kode Referral')">📋 SALIN KODE</button>
+          <button class="blue small" style="flex:1" onclick="copyText('${esc(refLink)}','Link Referral')">🔗 SALIN LINK</button>
+        </div>
+        <div style="margin-top:10px;background:#0B1120;border:1px solid #334155;border-radius:8px;padding:7px;font-size:11px;color:#FDE047;word-break:break-all;position:relative;z-index:1">${esc(refLink)}</div>
+      </div>
+      <div class="muted">Teman terdaftar lewat referral kamu (${refs.length} orang):</div>
+      ${refs.map(r => `<div class="item-row" style="margin-top:6px"><b>${esc(r.name)}</b> (${esc(r.username)}) • <span class="muted">${esc(r.created)}</span></div>`).join('') || '<div class="muted" style="margin-top:4px">Belum ada teman yang mendaftar.</div>'}
+    </div>
+
+    <div class="section-title"><span>📜 PERATURAN PLATFORM</span></div>
+    ${renderRulesList()}
+
+    <div class="card">
+      <b>🔐 KEAMANAN AKUN</b>
+      <form onsubmit="changePassword(event)">
+        <label>Password Lama</label><input id="oldPass" type="password" required>
+        <label>Password Baru (Min. 6 karakter)</label><input id="newPass" type="password" minlength="6" required>
+        <button class="purple full" style="margin-top:12px">GANTI PASSWORD</button>
+      </form>
+    </div>
+  `;
+}
+
+window.saveProfile = e => {
+  e.preventDefault(); const u = me(); u.name = $('#profName').value.trim(); u.bio = $('#profBio').value.trim();
+  const prevImg = $('#profAvatarPreview')?.src; const f = $('#profAvatarFile').files[0];
+  if (f) compressImage(f, dataUrl => { u.avatar = dataUrl; save(); render(); showToast('Profil & Foto Disimpan', 'Profil dan foto profil berhasil diperbarui.', 'ok'); }, 520, 0.75);
+  else { if (prevImg && prevImg.startsWith('data:image/')) u.avatar = prevImg; save(); render(); showToast('Profil Disimpan', 'Data profil berhasil diperbarui.', 'ok'); }
+};
+window.removeProfileAvatar = () => { me().avatar = ''; save(); render(); showToast('Foto Dihapus', 'Foto profil telah dihapus.', 'info'); };
+window.addExtraProfile = e => { e.preventDefault(); const u = me(); if (!Array.isArray(u.profilesExtra)) u.profilesExtra = []; u.profilesExtra.push({ label: $('#epLabel').value.trim(), handle: $('#epHandle').value.trim(), note: $('#epNote').value.trim() }); save(); render(); showToast('Profil Ditambahkan', 'Profil tambahan tersimpan di akun kamu.', 'ok'); };
+window.activateExtraProfile = idx => { const u = me(); const ep = u.profilesExtra && u.profilesExtra[idx]; if (!ep) return; u.name = ep.handle; u.bio = `${ep.label}${ep.note ? ' — ' + ep.note : ''}`; save(); render(); showToast('Profil Aktif', `Nama & bio diperbarui ke "${ep.handle}".`, 'ok'); };
+window.deleteExtraProfile = idx => { const u = me(); u.profilesExtra.splice(idx, 1); save(); render(); };
+
+function renderRulesList() {
+  return db.rules.map((r, idx) => `
+    <div class="rule-item">
+      <div class="rule-head" onclick="this.nextElementSibling.classList.toggle('hidden')"><span>${esc(r.title)}</span><span>▼</span></div>
+      <div class="rule-body ${idx > 0 ? 'hidden' : ''}"><ul>${r.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>
+    </div>`).join('');
+}
+
+window.openRulesModal = () => showModal('📜 PERATURAN JEK FREELANCE', renderRulesList());
+window.changePassword = async e => {
+  e.preventDefault(); const ok = await verifyPass($('#oldPass').value, me().password);
+  if (!ok) return showBrutalAlert('PASSWORD SALAH', 'Password lama tidak cocok.', 'no');
+  me().password = await hashPass($('#newPass').value); addSecurityLog('PASSWORD_CHANGED', `${me().username} mengganti password`); save(); render();
+  showBrutalAlert('BERHASIL', 'Password akun berhasil diperbarui.', 'ok');
+};
+window.copyText = (t, label = 'Teks') => {
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(t).then(() => showToast(`${label} Disalin!`, t, 'ok'));
+  else prompt(`Salin ${label}:`, t);
+};
+
+/* ==================== SEPARATE CS MENU PAGES ==================== */
+function csDeskPage() {
+  const u = me(); const pendingJobs = db.submissions.filter(x => x.status === 'PENDING').length; const members = db.users.filter(x => !isAnyStaff(x));
+  return `
+    <div class="hero-atelier">
+      <span class="tag cs-tag">🎧 MENU KHUSUS CUSTOMER SERVICE</span>
+      <h2>Halo, ${esc(u.name)}!</h2>
+      <p style="margin:6px 0 0;font-size:12.5px;color:#CBD5E1">Fokus pelayanan bantuan user, pengecekan bukti tugas, dan pemantauan akun member.</p>
+      <div class="row" style="margin-top:12px;position:relative;z-index:1">
+        <button class="wa" style="flex:1" onclick="go('social')">💬 CHAT USER</button>
+        <button class="blue" style="flex:1" onclick="go('csJobs')">📋 CEK JOB (${pendingJobs})</button>
+      </div>
+    </div>
+    <div class="grid-2"><div class="stat"><span>Job Menunggu Cek</span><b>${pendingJobs} Bukti</b></div><div class="stat"><span>Total Member</span><b>${members.length} Akun</b></div></div>
+    <div class="section-title"><span>⚡ BANTUAN CEPAT MEMBER</span></div>
+    ${members.length ? members.slice(0, 6).map(m => `
+      <div class="item-row row between">
+        <div><b>${esc(m.name)}</b> <span class="muted">(${esc(m.username)})</span><div class="muted">ID: ${esc(m.accountId)} • Saldo: ${money(m.balance)}</div></div>
+        <button class="wa small" onclick="page='social';openWaThread('dm','${m.id}')">BALAS CHAT</button>
+      </div>`).join('') : `<div class="card empty">Belum ada member terdaftar.</div>`}
+  `;
+}
+
+function csJobsPage() {
+  const pending = db.submissions.filter(x => x.status === 'PENDING');
+  return `
+    <div class="section-title"><span>🎧 CS • VERIFIKASI BUKTI JOB (${pending.length})</span></div>
+    ${pending.length ? pending.map(s => `
+      <div class="card">
+        <div class="row between"><b>${esc(s.jobTitle)}</b>${badge(s.status)}</div>
+        <div class="muted" style="margin-top:4px">Pekerja: <b>${esc(userBy(s.userId)?.username || 'User')}</b> • Upah: <b>${money(s.rate)}</b></div>
+        ${s.proof ? `<img class="preview" src="${s.proof}" alt="Bukti Job" onclick="openPhotoLightbox(this.src)">` : ''}
+        ${s.note ? `<div class="notice">Catatan: ${esc(s.note)}</div>` : ''}
+        <div class="row" style="margin-top:10px">
+          <button class="green" style="flex:1" onclick="askDecideTx('job','${s.id}',true)">✓ ACC & BAYAR</button>
+          <button class="danger" style="flex:1" onclick="askDecideTx('job','${s.id}',false)">✕ TOLAK</button>
+        </div>
+      </div>`).join('') : `<div class="card empty">Semua bukti job sudah diperiksa.</div>`}
+  `;
+}
+
+function csUsersPage() {
+  const members = db.users.filter(x => !isAnyStaff(x));
+  return `
+    <div class="section-title"><span>🎧 CS • DATA MEMBER (${members.length})</span></div>
+    ${members.length ? members.map(m => `
+      <div class="item-row">
+        <div class="row between"><b>${esc(m.name)}</b> <span class="muted">(${esc(m.username)})</span></div>
+        <div class="detail-box">
+          <div>🆔 ID Rekening: <b>${esc(m.accountId || '-')}</b></div>
+          <div>📧 Email: <b>${esc(m.email || '-')}</b></div>
+          <div>📱 No. HP: <b>${esc(m.phone || '-')}</b></div>
+        </div>
+        <button class="wa small" style="margin-top:8px" onclick="page='social';openWaThread('dm','${m.id}')">💬 CHAT MEMBER</button>
+      </div>`).join('') : `<div class="card empty">Belum ada member.</div>`}
+  `;
+}
+
+function csSettingsPage() {
+  const isDark = db.settings?.theme === 'dark';
+  return `
+    <div class="section-title"><span>🎧 CS • PENGATURAN TAMPILAN</span></div>
+    <div class="card">
+      <div class="row between">
+        <div><b>Tema Aplikasi</b><div class="muted">Saat ini: ${isDark ? 'Mode Gelap' : 'Mode Terang'}</div></div>
+        <button class="dark small" onclick="toggleThemeMode()">${isDark ? '☀️ TERANG' : '🌙 GELAP'}</button>
+      </div>
+    </div>`;
+}
+
+/* ==================== ADMIN PAGES (FIXED BUG + FULL USER DATA) ==================== */
+function adminJobsPage() {
+  const pending = db.submissions.filter(x => x.status === 'PENDING');
+  return `
+    <div class="section-title"><span>👑 ADMIN • KONFIRMASI JOB (${pending.length})</span></div>
+    ${pending.length ? pending.map(s => `
+      <div class="card">
+        <div class="row between"><b>${esc(s.jobTitle)}</b>${badge(s.status)}</div>
+        <div class="muted" style="margin-top:4px">Pekerja: <b>${esc(userBy(s.userId)?.username || 'User')}</b> • Upah: <b>${money(s.rate)}</b> • ${esc(s.date)}</div>
+        ${s.proof ? `<img class="preview" src="${s.proof}" alt="Bukti Job" onclick="openPhotoLightbox(this.src)">` : ''}
+        ${s.note ? `<div class="notice">Catatan: ${esc(s.note)}</div>` : ''}
+        <div class="row" style="margin-top:10px">
+          <button class="green" style="flex:1" onclick="askDecideTx('job','${s.id}',true)">✓ ACC & BAYAR</button>
+          <button class="danger" style="flex:1" onclick="askDecideTx('job','${s.id}',false)">✕ TOLAK</button>
+        </div>
+      </div>`).join('') : `<div class="card empty">Tidak ada pengajuan job menunggu verifikasi.</div>`}
+
+    <div class="section-title"><span>SEMUA JOB (${db.jobs.length})</span></div>
+    ${db.jobs.length ? db.jobs.map(j => `
+      <div class="item-row">
+        <div class="row between"><b>${esc(j.title)}</b><span class="tag">${j.status}</span></div>
+        <div class="muted">Pembuat: ${esc(userBy(j.ownerId)?.username || '-')} • ${money(j.rate)} • Sisa ${j.remaining}/${j.quota}</div>
+        ${j.status === 'ACTIVE' ? `<button class="danger small" style="margin-top:6px" onclick="adminCancelJob('${j.id}')">Hentikan & Refund Sisa</button>` : ''}
+      </div>`).join('') : `<div class="card empty">Belum ada job yang diterbitkan.</div>`}
+  `;
+}
+
+function adminTxPage() {
+  const deps = db.deposits.filter(x => x.status === 'PENDING');
+  const wds = db.withdrawals.filter(x => x.status === 'PENDING');
+  return `
+    <div class="section-title"><span>👑 ADMIN • ANTREAN DEPOSIT (${deps.length})</span></div>
+    ${deps.length ? deps.map(d => `
+      <div class="card">
+        <div class="row between"><b style="font-size:17px">${money(d.amount)}</b>${badge(d.status)}</div>
+        <div class="muted">User: <b>${esc(userBy(d.userId)?.username || '-')}</b> • ${esc(d.date)}</div>
+        <img class="preview" src="${d.proof}" alt="Bukti Transfer" onclick="openPhotoLightbox(this.src)">
+        <div class="row" style="margin-top:10px">
+          <button class="green" style="flex:1" onclick="askDecideTx('deposit','${d.id}',true)">✓ ACC DEPOSIT</button>
+          <button class="danger" style="flex:1" onclick="askDecideTx('deposit','${d.id}',false)">✕ TOLAK</button>
+        </div>
+      </div>`).join('') : `<div class="card empty">Tidak ada permintaan deposit menunggu.</div>`}
+
+    <div class="section-title"><span>👑 ADMIN • ANTREAN WITHDRAW (${wds.length})</span></div>
+    ${wds.length ? wds.map(w => `
+      <div class="card">
+        <div class="row between"><b style="font-size:17px">${money(w.amount)}</b>${badge(w.status)}</div>
+        <div class="notice">
+          User: <b>${esc(userBy(w.userId)?.username || '-')}</b><br>
+          Tujuan: <b>${esc(w.bank.type)} - ${esc(w.bank.number)}</b><br>
+          Atas Nama: <b>${esc(w.bank.name)}</b><br>
+          Transfer Bersih: <b>${money(w.amount)}</b> (Potong saldo: ${money(w.total)})
+        </div>
+        <div class="row">
+          <button class="green" style="flex:1" onclick="askDecideTx('withdraw','${w.id}',true)">✓ ACC TRANSFER</button>
+          <button class="danger" style="flex:1" onclick="askDecideTx('withdraw','${w.id}',false)">✕ TOLAK & REFUND</button>
+        </div>
+      </div>`).join('') : `<div class="card empty">Tidak ada permintaan penarikan menunggu.</div>`}
+  `;
+}
+
+window.askDecideTx = (kind, txid, approve) => {
+  const actionText = approve ? 'MENYETUJUI (ACC)' : 'MENOLAK';
+  const colorClass = approve ? 'green' : 'danger';
+  showModal('KONFIRMASI KEPUTUSAN ADMIN', `
+    <p>Apakah kamu yakin ingin <b>${actionText}</b> transaksi ini?</p>
+    <div class="notice">Sistem akan otomatis memperbarui saldo, komisi referral 5% (jika job di-ACC), notifikasi & Channel Live.</div>
+    <div class="row"><button class="${colorClass}" style="flex:1" onclick="executeDecideTx('${kind}','${txid}',${approve})">YA, LANJUTKAN</button><button class="secondary" style="flex:1" onclick="closeModal()">BATAL</button></div>
+  `);
+};
+
+window.executeDecideTx = (kind, txid, approve) => {
+  if (kind === 'job') {
+    const s = db.submissions.find(x => x.id === txid); if (!s || s.status !== 'PENDING') return closeModal();
+    const worker = userBy(s.userId); const job = db.jobs.find(x => x.id === s.jobId);
+    if (approve) {
+      if (worker) {
+        worker.balance += s.rate;
+        if (worker.referredBy) {
+          const referrer = userBy(worker.referredBy);
+          const comm = Math.max(1, Math.round(s.rate * REF_COMMISSION_RATE));
+          if (referrer && comm > 0) {
+            referrer.balance += comm; referrer.commissionEarned = (referrer.commissionEarned || 0) + comm;
+            notifyUser(referrer.id, `💸 Komisi Referral +${money(comm)}!`, `${worker.username} di-ACC job "${s.jobTitle}". Kamu dapat komisi 5% (${money(comm)}).`, 'ok');
+          }
+        }
+      }
+      s.status = 'APPROVED'; s.receipt = uid('RCPT');
+      notifyUser(s.userId, 'Job Di-ACC! ✓', `Bukti pekerjaan "${s.jobTitle}" disetujui. Saldo +${money(s.rate)} telah ditambahkan.`, 'ok');
+      publishChannelActivity('JOB_DONE', '💰 UPAH JOB CAIR', `${worker?.name || 'Member'} (${worker?.username || '@user'}) mendapat bayaran ${money(s.rate)} dari job "${s.jobTitle}"!`, current);
+    } else {
+      s.status = 'REJECTED';
+      if (job && job.status !== 'CANCELLED') { job.remaining = Math.min(job.quota, job.remaining + 1); if (job.status === 'FULL') job.status = 'ACTIVE'; }
+      notifyUser(s.userId, 'Job Ditolak ✕', `Bukti pekerjaan "${s.jobTitle}" ditolak karena tidak sesuai syarat.`, 'no');
+    }
+    s.reviewedAt = nowStr();
+  } else if (kind === 'deposit') {
+    const d = db.deposits.find(x => x.id === txid); if (!d || d.status !== 'PENDING') return closeModal();
+    const u = userBy(d.userId);
+    if (approve) {
+      if (u) u.balance += d.amount; d.status = 'APPROVED'; d.receipt = uid('RCPT');
+      notifyUser(d.userId, 'Deposit Berhasil Di-ACC! ✓', `Deposit sebesar ${money(d.amount)} telah masuk ke saldo dompetmu.`, 'ok');
+      publishChannelActivity('DEPOSIT', '✅ DEPOSIT SUKSES', `Deposit sebesar ${money(d.amount)} milik ${u?.name || 'Member'} (${u?.username || '@user'}) telah di-ACC!`, current);
+    } else {
+      d.status = 'REJECTED'; notifyUser(d.userId, 'Deposit Ditolak ✕', `Pengajuan deposit sebesar ${money(d.amount)} ditolak.`, 'no');
+    }
+    d.reviewedAt = nowStr();
+  } else if (kind === 'withdraw') {
+    const w = db.withdrawals.find(x => x.id === txid); if (!w || w.status !== 'PENDING') return closeModal();
+    const u = userBy(w.userId);
+    if (approve) {
+      w.status = 'APPROVED'; w.receipt = uid('RCPT');
+      notifyUser(w.userId, 'Penarikan Saldo Di-ACC! ✓', `Dana ${money(w.amount)} telah ditransfer ke ${w.bank.type} (${w.bank.number}).`, 'ok');
+      publishChannelActivity('WITHDRAW', '🎉 WITHDRAW BERHASIL', `Penarikan saldo ${money(w.amount)} milik ${u?.name || 'Member'} (${u?.username || '@user'}) telah ditransfer ke ${w.bank.type}!`, current);
+    } else {
+      if (u) u.balance += w.total; w.status = 'REJECTED';
+      notifyUser(w.userId, 'Penarikan Ditolak & Refund ✕', `Penarikan ${money(w.amount)} ditolak. Saldo ${money(w.total)} dikembalikan.`, 'no');
+    }
+    w.reviewedAt = nowStr();
+  }
+  save(); closeModal(); render(); showToast('Keputusan Disimpan', 'Status diperbarui, notifikasi & Channel Live diperbarui.', 'ok');
+};
+
+window.adminCancelJob = jobId => {
+  const j = db.jobs.find(x => x.id === jobId); if (!j) return;
+  const poster = userBy(j.ownerId); const refund = j.remaining * j.rate;
+  if (poster) poster.balance += refund; j.remaining = 0; j.status = 'CANCELLED';
+  notifyUser(j.ownerId, 'Job Dihentikan Admin', `Job "${j.title}" dihentikan. Sisa dana ${money(refund)} dikembalikan ke saldo.`, 'info');
+  save(); render();
+};
+
+/* FIXED: uses isRealAdmin(me()) instead of undefined isSuperAdmin() */
+function adminUsersPage() {
+  const actor = me();
+  const superMode = isRealAdmin(actor);
+  const staffList = db.users.filter(u => isAnyStaff(u));
+  const users = db.users.filter(u => !isAnyStaff(u));
+
+  return `
+    ${superMode ? `
+      <div class="section-title"><span>🛡️ KELOLA TIM ADMIN & CS (${staffList.length})</span></div>
+      <div class="card">
+        <b>Tambah Admin / CS Baru</b>
+        <form onsubmit="addStaffAccount(event)">
+          <label>Nama Admin / CS</label><input id="staffName" placeholder="Contoh: CS Rina" required>
+          <label>Username (@username)</label><input id="staffUser" placeholder="@cs_rina" required>
+          <label>Email</label><input id="staffEmail" type="email" placeholder="cs@jekfreelance.id" required>
+          <label>Role Akses</label>
+          <select id="staffRole">
+            <option value="cs">Customer Service (CS - Menu Khusus CS)</option>
+            <option value="admin">Co-Admin (Menu Admin)</option>
+          </select>
+          <label>Password (Min. 6 Karakter)</label><input id="staffPass" type="password" minlength="6" placeholder="Buat password admin/CS" required>
+          <button class="blue full" style="margin-top:12px">+ TAMBAH ADMIN / CS</button>
+        </form>
+
+        <div style="margin-top:14px">
+          ${staffList.map(st => `
+            <div class="item-row row between">
+              <div>
+                <b>${esc(st.name)} (${esc(st.username)})</b>
+                <div class="muted">${roleBadgeHTML(st)} • ${esc(st.email || '-')}</div>
+              </div>
+              ${!st.isSuperAdmin ? `<button class="danger small" onclick="removeStaffAccount('${st.id}')">HAPUS</button>` : ''}
+            </div>`).join('')}
+        </div>
+      </div>
+    ` : ''}
+
+    <div class="section-title"><span>👥 DATA LENGKAP MEMBER (${users.length})</span></div>
+    <input id="searchUser" placeholder="Cari nama, @username, ID rekening, email, HP, atau rekening..." oninput="filterUsers()" style="margin-bottom:12px">
+    <div id="userList">${renderUserRows(users)}</div>
+  `;
+}
+
+window.addStaffAccount = async e => {
+  e.preventDefault();
+  if (!isRealAdmin(me())) return showBrutalAlert('AKSES DITOLAK', 'Hanya Admin yang bisa menambah Admin/CS.', 'no');
+
+  const name = $('#staffName').value.trim();
+  let username = $('#staffUser').value.trim().toLowerCase();
+  if (!username.startsWith('@')) username = '@' + username;
+  const email = $('#staffEmail').value.trim().toLowerCase();
+  const role = $('#staffRole').value === 'admin' ? 'admin' : 'cs';
+  const pw = $('#staffPass').value;
+
+  if (!/^@[a-z0-9_]{3,20}$/.test(username)) return showBrutalAlert('USERNAME TIDAK VALID', 'Username harus 3–20 karakter huruf kecil/angka/underscore.', 'no');
+  if (db.users.some(u => u.username.toLowerCase() === username)) return showBrutalAlert('USERNAME SUDAH ADA', `Username <b>${esc(username)}</b> sudah digunakan.`, 'no');
+  if (db.users.some(u => u.email.toLowerCase() === email)) return showBrutalAlert('EMAIL SUDAH ADA', `Email <b>${esc(email)}</b> sudah digunakan.`, 'no');
+
+  const stfId = uid('STF');
+  db.users.push({
+    id: stfId, accountId: makeAccountId(username.replace('@', '') + role), name, username, email,
+    phone: '0800' + Math.floor(1000000 + Math.random() * 8999999),
+    password: await hashPass(pw), role, isSuperAdmin: false, balance: 0, commissionEarned: 0,
+    referral: 'STF' + Math.random().toString(36).slice(2, 6).toUpperCase(),
+    referredBy: '', bio: `Tim ${role.toUpperCase()} JEK FREELANCE`, avatar: '', profilesExtra: [], banks: [], created: nowStr()
+  });
+
+  syncCommunityMembership();
+  db.groupMessages.push({ id: uid('GMSG'), groupId: 'GRP-COMMUNITY', senderId: 'admin', text: `🛡️ Tim ${role.toUpperCase()} baru ${name} (${username}) telah bergabung di Grup Komunitas.`, photo: '', audioLabel: '', replyTo: null, date: nowStr(), time: timeOnly(), createdAt: Date.now() });
+  addSecurityLog('STAFF_ADDED', `${me().username} menambahkan ${role.toUpperCase()} ${username}`);
+  save(); render();
+  showToast('Admin / CS Ditambahkan', `${name} (${username}) aktif sebagai ${role.toUpperCase()}.`, 'ok');
+};
+
+window.removeStaffAccount = id => {
+  if (!isRealAdmin(me())) return;
+  const st = userBy(id); if (!st || st.isSuperAdmin) return;
+  showModal('HAPUS ADMIN / CS', `<p>Hapus akses ${esc(st.role.toUpperCase())} untuk <b>${esc(st.name)} (${esc(st.username)})</b>?</p><div class="row"><button class="danger" style="flex:1" onclick="confirmRemoveStaff('${id}')">YA, HAPUS</button><button class="secondary" style="flex:1" onclick="closeModal()">BATAL</button></div>`);
+};
+
+window.confirmRemoveStaff = id => {
+  const st = userBy(id); if (!st || st.isSuperAdmin) return closeModal();
+  db.users = db.users.filter(u => u.id !== id);
+  addSecurityLog('STAFF_REMOVED', `${me().username} menghapus staf ${st.username}`);
+  save(); closeModal(); render(); showToast('Staf Dihapus', `Akun ${st.username} dihapus.`, 'info');
+};
+
+function renderUserRows(list) {
+  return list.length ? list.map(u => {
+    const banksText = (u.banks && u.banks.length)
+      ? u.banks.map(b => `${b.type} (${b.number} a.n ${b.name})`).join(', ')
+      : 'Belum ada rekening tersimpan';
+    return `
+      <div class="item-row">
+        <div class="row between">
+          <b>${esc(u.name)} <span class="muted">(${esc(u.username)})</span></b>
+          <span class="tag ok">${money(u.balance)}</span>
+        </div>
+        <div class="detail-box">
+          <div>🆔 ID Rekening: <b>${esc(u.accountId || '-')}</b> • Ref: <b>${esc(u.referral || '-')}</b></div>
+          <div>📧 Email: <b>${esc(u.email || '-')}</b></div>
+          <div>📱 No. HP / DANA: <b>${esc(u.phone || '-')}</b></div>
+          <div>🏦 Rekening / E-Wallet: <b>${esc(banksText)}</b></div>
+          <div>💎 Komisi Referral: <b>${money(u.commissionEarned || 0)}</b> • Daftar: ${esc(u.created || '-')}</div>
+        </div>
+        <div class="row wrap-flex" style="margin-top:8px;gap:6px">
+          <button class="small" onclick="openEditUser('${u.id}')">EDIT SALDO</button>
+          <button class="wa small" onclick="page='social';openWaThread('dm','${u.id}')">CHAT WA</button>
+          <button class="danger small" onclick="openAdminResetPass('${u.id}')">GANTI PASS</button>
+        </div>
+      </div>`;
+  }).join('') : `<div class="card empty">Member tidak ditemukan.</div>`;
+}
+
+window.filterUsers = () => {
+  const q = ($('#searchUser')?.value || '').toLowerCase();
+  const el = $('#userList');
+  if (!el) return;
+  el.innerHTML = renderUserRows(db.users.filter(u => {
+    if (isAnyStaff(u)) return false;
+    const banksStr = (u.banks || []).map(b => `${b.type} ${b.number} ${b.name}`).join(' ');
+    return (u.name + ' ' + u.username + ' ' + (u.accountId || '') + ' ' + (u.email || '') + ' ' + (u.phone || '') + ' ' + banksStr).toLowerCase().includes(q);
+  }));
+};
+
+window.openEditUser = id => {
+  const u = userBy(id);
+  showModal('EDIT MEMBER: ' + esc(u.username), `
+    <form onsubmit="saveUserAdmin(event,'${id}')">
+      <label>Nama Lengkap</label><input id="euName" value="${esc(u.name)}" required>
+      <label>Email</label><input id="euEmail" type="email" value="${esc(u.email || '')}" required>
+      <label>No. HP</label><input id="euPhone" value="${esc(u.phone || '')}" required>
+      <label>Saldo Manual (Rp)</label><input id="euBal" type="number" min="0" value="${u.balance}" required>
+      <button class="green full" style="margin-top:14px">SIMPAN PERUBAHAN</button>
+    </form>`);
+};
+window.saveUserAdmin = (e, id) => {
+  e.preventDefault(); const u = userBy(id);
+  u.name = $('#euName').value.trim();
+  u.email = $('#euEmail').value.trim().toLowerCase();
+  u.phone = normalizePhone($('#euPhone').value);
+  u.balance = Math.max(0, Math.floor(Number($('#euBal').value)));
+  save(); closeModal(); render(); showToast('Data Member Diperbarui', `${u.username} berhasil diperbarui.`, 'ok');
+};
+
+window.openAdminResetPass = id => {
+  const u = userBy(id);
+  showModal('GANTI PASSWORD: ' + esc(u.username), `
+    <form onsubmit="saveAdminResetPass(event,'${id}')">
+      <label>Password Baru (Min. 6 Karakter)</label><input id="adminNewUserPass" minlength="6" required>
+      <button class="purple full" style="margin-top:14px">SIMPAN PASSWORD BARU</button>
+    </form>`);
+};
+window.saveAdminResetPass = async (e, id) => {
+  e.preventDefault(); const u = userBy(id); u.password = await hashPass($('#adminNewUserPass').value);
+  addSecurityLog('ADMIN_RESET_PASS', `${me().username} mereset password ${u.username}`);
+  save(); closeModal(); showToast('Password Diperbarui', 'Password member berhasil diubah.', 'ok');
+};
+
+/* ADMIN SETTINGS */
+function adminSettingsPage() {
+  const s = db.settings; const m = db.maintenance; const banners = db.banners || DEFAULT_BANNERS; const events = db.events || [];
+  return `
+    <div class="section-title"><span>⚡ LOGO APLIKASI & QRIS</span></div>
+    <div class="card">
+      <b>Logo Foto Aplikasi (Header & Login)</b>
+      ${s.appLogo ? `<img class="preview" src="${s.appLogo}" alt="Logo Aplikasi">` : '<p class="muted">Menggunakan ikon default ⚡. Upload foto logo untuk mempercantik header.</p>'}
+      <input type="file" id="appLogoInput" accept="image/*" onchange="previewFile(this, 'appLogoPreview')">
+      <img id="appLogoPreview" class="preview hidden" alt="Preview Logo Aplikasi">
+      <div class="row" style="margin-top:8px">
+        <button class="green" style="flex:1" onclick="uploadSettingImg('appLogo','appLogoInput')">SIMPAN LOGO FOTO</button>
+        ${s.appLogo ? `<button class="danger" onclick="clearSettingImg('appLogo')">HAPUS</button>` : ''}
+      </div>
+
+      <hr style="margin:16px 0;border:none;border-top:1.5px dashed var(--border-soft)">
+
+      <b>QRIS Pembayaran Deposit</b>
+      ${s.qris ? `<img class="preview" src="${s.qris}" alt="QRIS">` : '<p class="muted">Belum ada QRIS.</p>'}
+      <input type="file" id="qrisInput" accept="image/*" onchange="previewFile(this, 'qrisPreview')">
+      <img id="qrisPreview" class="preview hidden" alt="Preview QRIS">
+      <div class="row" style="margin-top:8px">
+        <button class="blue" style="flex:1" onclick="uploadSettingImg('qris','qrisInput')">SIMPAN QRIS</button>
+        ${s.qris ? `<button class="danger" onclick="clearSettingImg('qris')">HAPUS</button>` : ''}
+      </div>
+    </div>
+
+    <div class="section-title"><span>🎁 EVENT HADIAH SALDO (${events.length})</span></div>
+    <div class="card">
+      <form onsubmit="addSaldoEvent(event)">
+        <label style="margin-top:0">Nama Event</label><input id="evtTitle" placeholder="Contoh: Event Kejar 5 Job Mingguan" required>
+        <label>Deskripsi Syarat Event</label><input id="evtDesc" placeholder="Contoh: Selesaikan minimal 5 job yang di-ACC untuk klaim hadiah!" required>
+        <div class="grid-2" style="margin-top:6px;margin-bottom:0">
+          <div><label>Hadiah Saldo (Rp)</label><input id="evtReward" type="number" min="500" step="500" placeholder="10000" required></div>
+          <div><label>Target Job ACC</label><input id="evtTarget" type="number" min="1" max="500" placeholder="3" required></div>
+        </div>
+        <button class="green full" style="margin-top:12px">+ TAMBAH EVENT HADIAH SALDO</button>
+      </form>
+      <div style="margin-top:14px">
+        ${events.length ? events.map(ev => `
+          <div class="item-row">
+            <div class="row between"><b>${esc(ev.title)}</b><span class="prize-pill">+${money(ev.reward)}</span></div>
+            <div class="muted" style="margin-top:3px">${esc(ev.desc)} • Target: <b>${ev.targetJobs} Job ACC</b> • Diklaim: <b>${(ev.claimedBy || []).length}x</b></div>
+            <div class="row" style="margin-top:8px;gap:6px"><button class="small ${ev.active ? 'orange' : 'green'}" onclick="toggleEventActive('${ev.id}')">${ev.active ? 'NONAKTIFKAN' : 'AKTIFKAN'}</button><button class="danger small" onclick="deleteEventItem('${ev.id}')">HAPUS</button></div>
+          </div>`).join('') : `<div class="empty">Belum ada event dibuat.</div>`}
+      </div>
+    </div>
+
+    <div class="section-title"><span>🛠 MODE MAINTENANCE</span></div>
+    <div class="card">
+      <div class="row between">
+        <div><b>Status Saat Ini:</b> <span class="tag ${m.active ? 'no' : 'ok'}">${m.active ? 'AKTIF (TERKUNCI)' : 'NORMAL (BUKA)'}</span></div>
+        <button class="${m.active ? 'green' : 'danger'} small" onclick="toggleMaintenance()">${m.active ? 'MATIKAN MAINT' : 'AKTIFKAN MAINT'}</button>
+      </div>
+      <div class="muted" style="margin-top:6px">Saat aktif, member tidak bisa transfer, tarik saldo, deposit, kerjakan job, atau buat job.</div>
+      <form onsubmit="saveMaintenanceConfig(event)" style="margin-top:8px">
+        <label>Pesan Alasan Maintenance</label><textarea id="maintReason" required>${esc(m.reason)}</textarea>
+        <label>Foto Ilustrasi Maintenance (Opsional)</label><input type="file" id="maintPhotoFile" accept="image/*" onchange="previewFile(this, 'maintPhotoPreview')">
+        <img id="maintPhotoPreview" class="preview ${m.photo ? '' : 'hidden'}" src="${esc(m.photo || '')}" alt="Foto Maintenance">
+        <button class="dark full" style="margin-top:10px">SIMPAN PENGATURAN MAINTENANCE</button>
+      </form>
+    </div>
+
+    <div class="section-title"><span>🖼️ BANNER FOTO BERANDA (${banners.length})</span></div>
+    <div class="card">
+      <form onsubmit="addPhotoBanner(event)">
+        <label style="margin-top:0">Foto Banner (Upload File atau URL Foto)</label>
+        <input type="file" id="bannerFile" accept="image/*" onchange="previewFile(this, 'bannerPreview')">
+        <img id="bannerPreview" class="preview hidden" alt="Preview Banner">
+        <input id="bannerUrl" placeholder="Atau tempel URL foto https://..." style="margin-top:6px">
+        <label>Badge / Tag Singkat</label><input id="bannerTag" placeholder="Contoh: PROMO SPESIAL" required>
+        <label>Judul Banner</label><input id="bannerTitle" placeholder="Contoh: Bonus Misi Harian Cair Cepat" required>
+        <label>Deskripsi Singkat</label><input id="bannerDesc" placeholder="Deskripsi singkat..." required>
+        <button class="green full" style="margin-top:12px">+ TAMBAH BANNER FOTO</button>
+      </form>
+      <div style="margin-top:14px">
+        ${banners.map((b, i) => `
+          <div class="item-row">
+            <img class="thumb-photo" style="height:95px" src="${esc(b.photo || PHOTO_ASSETS.banner1)}" alt="${esc(b.title)}">
+            <div class="row between"><div><b>${esc(b.title)}</b><div class="muted">${esc(b.desc)}</div></div><button class="danger small" onclick="deleteBanner(${i})">Hapus</button></div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="section-title"><span>📢 PENGUMUMAN WEBSITE</span></div>
+    <div class="card">
+      <form onsubmit="addAnnouncement(event)">
+        <label style="margin-top:0">Judul Pengumuman</label><input id="annTitle" placeholder="Contoh: Info Bonus & Jadwal Pencairan" required>
+        <label>Isi Pengumuman</label><textarea id="annBody" placeholder="Tulis isi pengumuman untuk semua member..." required></textarea>
+        <button class="orange full" style="margin-top:10px">TERBITKAN PENGUMUMAN 📢</button>
+      </form>
+      <div style="margin-top:14px">
+        ${db.announcements.map(a => `
+          <div class="item-row row between"><div><b>${esc(a.title)}</b><div class="muted">${esc(a.body)}</div></div><button class="danger small" onclick="deleteAnnouncement('${a.id}')">Hapus</button></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <b>TAUTAN TELEGRAM EKSTERNAL</b>
+      ${[['cs','CS Telegram'],['group','Grup Telegram'],['channel','Channel Info']].map(([k, n]) => `
+        <label>${n}</label><input id="${k}Name" value="${esc(s[k].name)}" placeholder="Nama tombol" style="margin-bottom:6px"><input id="${k}Link" value="${esc(s[k].link)}" placeholder="https://t.me/username">
+      `).join('')}
+      <button class="green full" style="margin-top:12px" onclick="saveTelegramLinks()">SIMPAN TAUTAN</button>
+    </div>
+
+    <div class="card">
+      <b>RESET DATABASE LOKAL</b>
+      <p class="muted">Membersihkan seluruh data transaksi dan mengembalikan pengaturan awal.</p>
+      <button class="danger full" onclick="askResetAllData()">RESET DATA APLIKASI</button>
+    </div>
+  `;
+}
+
+window.addSaldoEvent = e => {
+  e.preventDefault(); const title = $('#evtTitle').value.trim(); const desc = $('#evtDesc').value.trim();
+  const reward = Math.max(500, Math.floor(Number($('#evtReward').value))); const targetJobs = Math.max(1, Math.floor(Number($('#evtTarget').value)));
+  db.events.unshift({ id: uid('EVT'), title, desc, reward, targetJobs, active: true, claimedBy: [], createdAt: nowStr() });
+  publishChannelActivity('EVENT', '🎁 EVENT BARU', `Event "${title}" dibuka! Hadiah saldo ${money(reward)} untuk target ${targetJobs} job ACC.`, current);
+  save(); render(); showToast('Event Ditambahkan', `Event "${title}" dengan hadiah ${money(reward)} aktif.`, 'ok');
+};
+window.toggleEventActive = id => { const ev = db.events.find(x => x.id === id); if (!ev) return; ev.active = !ev.active; save(); render(); };
+window.deleteEventItem = id => { db.events = db.events.filter(x => x.id !== id); save(); render(); };
+
+window.toggleMaintenance = () => {
+  db.maintenance.active = !db.maintenance.active; db.maintenance.updatedAt = nowStr();
+  addSecurityLog('MAINTENANCE_TOGGLE', `${me().username} mengubah status maintenance menjadi ${db.maintenance.active ? 'AKTIF' : 'NONAKTIF'}`);
+  save(); render();
+  showToast(db.maintenance.active ? 'Maintenance Diaktifkan' : 'Maintenance Dimatikan', db.maintenance.active ? 'Akses transfer, tarik saldo, deposit & job dikunci untuk member.' : 'Seluruh fitur member kembali normal.', db.maintenance.active ? 'no' : 'ok');
+};
+
+window.saveMaintenanceConfig = e => {
+  e.preventDefault(); const reason = $('#maintReason').value.trim(); const f = $('#maintPhotoFile').files[0];
+  db.maintenance.reason = reason; db.maintenance.updatedAt = nowStr();
+  if (f) compressImage(f, dataUrl => { db.maintenance.photo = dataUrl; save(); render(); showToast('Maintenance Tersimpan', 'Pesan & foto maintenance diperbarui.', 'ok'); });
+  else { save(); render(); showToast('Maintenance Tersimpan', 'Pesan maintenance diperbarui.', 'ok'); }
+};
+
+window.addPhotoBanner = e => {
+  e.preventDefault(); const tag = $('#bannerTag').value.trim(); const title = $('#bannerTitle').value.trim(); const desc = $('#bannerDesc').value.trim();
+  const urlInput = $('#bannerUrl').value.trim(); const f = $('#bannerFile').files[0];
+  const commitBanner = photoSrc => { db.banners.unshift({ photo: photoSrc || PHOTO_ASSETS.banner1, tag, title, desc }); bannerIdx = 0; save(); render(); showToast('Banner Foto Ditambahkan', 'Banner baru tampil di halaman Beranda.', 'ok'); };
+  if (f) compressImage(f, dataUrl => commitBanner(dataUrl), 960, 0.72);
+  else if (urlInput) { if (!/^https?:\/\//i.test(urlInput) && !urlInput.startsWith('data:image/')) return showBrutalAlert('URL FOTO SALAH', 'Masukkan URL gambar yang diawali https:// atau pilih file gambar.', 'no'); commitBanner(urlInput); }
+  else return showBrutalAlert('FOTO BELUM DIPILIH', 'Upload file foto banner atau isi URL foto terlebih dahulu.', 'no');
+};
+
+window.deleteBanner = idx => { if (db.banners.length <= 1) return showBrutalAlert('MINIMAL 1 BANNER', 'Sisakan minimal 1 banner.', 'info'); db.banners.splice(idx, 1); if (bannerIdx >= db.banners.length) bannerIdx = 0; save(); render(); showToast('Banner Dihapus', 'Banner berhasil dihapus.', 'info'); };
+window.addAnnouncement = e => { e.preventDefault(); db.announcements.unshift({ id: uid('ANN'), title: $('#annTitle').value.trim(), body: $('#annBody').value.trim(), date: nowStr() }); save(); render(); showToast('Pengumuman Terbit!', 'Pengumuman tampil di halaman Beranda.', 'ok'); };
+window.deleteAnnouncement = id => { db.announcements = db.announcements.filter(a => a.id !== id); save(); render(); };
+window.uploadSettingImg = (key, inputId) => { const f = $('#' + inputId).files[0]; if (!f) return showBrutalAlert('PILIH GAMBAR', 'Pilih file gambar terlebih dahulu.', 'no'); compressImage(f, dataUrl => { db.settings[key] = dataUrl; save(); render(); showToast('Gambar Disimpan', 'Pengaturan gambar diperbarui.', 'ok'); }, 520, 0.78); };
+window.clearSettingImg = key => { db.settings[key] = ''; save(); render(); };
+window.saveTelegramLinks = () => { for (const k of ['cs', 'group', 'channel']) db.settings[k] = { name: $('#' + k + 'Name').value.trim(), link: $('#' + k + 'Link').value.trim() }; save(); showToast('Tautan Disimpan', 'Link Telegram komunitas diperbarui.', 'ok'); };
+
+window.askResetAllData = () => showModal('KONFIRMASI RESET DATA', `<p>Semua akun user, saldo, job, chat, grup, channel, event, dan transaksi di browser ini akan dihapus permanen.</p><div class="row"><button class="danger" style="flex:1" onclick="executeResetAllData()">YA, RESET SEMUA</button><button class="secondary" style="flex:1" onclick="closeModal()">BATAL</button></div>`);
+window.executeResetAllData = async () => {
+  db = seedSync(); await upgradePasswordsToHash(); applyTheme(); save(); closeModal();
+  current = 'admin'; activeChat = null; pendingChatPhoto = ''; pendingReplyTo = null; page = 'adminJobs';
+  render(); showToast('Data Direset', 'Aplikasi kembali ke pengaturan awal.', 'info');
+};
+
+/* ==================== EXCLUSIVE RECEIPT MODAL ==================== */
+window.openReceipt = (txid, kind) => {
+  let x, title, rows = [], totalHighlight = '';
+  if (kind === 'deposit') { x = db.deposits.find(a => a.id === txid); if (!x) return; title = 'STRUK DEPOSIT QRIS'; rows = [['Metode', 'QRIS Instant'], ['Nominal', money(x.amount)], ['Status', fmtStatus(x.status)]]; totalHighlight = money(x.amount); }
+  else if (kind === 'withdraw') { x = db.withdrawals.find(a => a.id === txid); if (!x) return; title = 'STRUK PENARIKAN SALDO'; rows = [['Tujuan', x.bank.type], ['Rekening', x.bank.number], ['Atas Nama', x.bank.name], ['Biaya Admin', money(x.fee)], ['Status', fmtStatus(x.status)]]; totalHighlight = money(x.amount); }
+  else if (kind === 'transfer') { x = db.transfers.find(a => a.id === txid); if (!x) return; title = 'STRUK TRANSFER ID REKENING'; rows = [['Pengirim', `${x.fromName} (${x.fromAccountId})`], ['Penerima', `${x.toName} (${x.toAccountId})`], ['Nominal Kirim', money(x.amount)], ['Biaya Admin', money(x.fee)], ['Status', 'BERHASIL ✓']]; totalHighlight = money(x.total); }
+  else { x = db.submissions.find(a => a.id === txid); if (!x) return; title = 'STRUK UPAH PEKERJAAN'; rows = [['Pekerjaan', x.jobTitle], ['Status', fmtStatus(x.status)]]; totalHighlight = money(x.rate); }
+
+  showModal('🧾 ' + title, `
+    <div class="receipt-pro" id="receiptBox">
+      <div class="rc-head"><div class="rc-brand">⚡ JEK FREELANCE</div><div style="font-size:11.5px;color:#CBD5E1;margin-top:2px">${esc(title)}</div></div>
+      <div class="rc-row"><span>ID Struk</span><b>${esc(x.receipt || x.id)}</b></div>
+      <div class="rc-row"><span>Tanggal</span><b>${esc(x.reviewedAt || x.date)}</b></div>
+      ${rows.map(r => `<div class="rc-row"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}
+      <div class="rc-total"><span>TOTAL</span><span>${esc(totalHighlight)}</span></div>
+    </div>
+    <button class="green full" style="margin-top:12px" onclick="downloadReceiptTxt()">📥 UNDUH STRUK (.TXT)</button>
+  `);
+};
+
+window.downloadReceiptTxt = () => {
+  const el = $('#receiptBox'); if (!el) return;
+  const blob = new Blob([el.innerText], {type: 'text/plain'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'struk-jek-freelance.txt'; a.click();
+};
+
+load().then(() => authRender());
+})();
+</script>
+</body>
+</html>
